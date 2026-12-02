@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_message_view_list" model="ir.ui.view">
+        <field name="name">outreach.message.list</field>
+        <field name="model">outreach.message</field>
+        <field name="arch" type="xml">
+            <list string="Messages" decoration-info="state == 'pending'" decoration-danger="state == 'failed'"
+                  decoration-muted="state in ('rejected', 'cancelled')" decoration-success="direction == 'in'"
+                  default_order="create_date desc">
+                <header>
+                    <button name="action_approve" type="object" string="Approve &amp; Send" class="btn-primary"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                    <button name="action_regenerate" type="object" string="Regenerate with AI"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                </header>
+                <field name="create_date" string="Date" widget="datetime" optional="show"/>
+                <field name="direction" widget="badge" decoration-success="direction == 'in'"
+                       decoration-primary="direction == 'out'"/>
+                <field name="channel" widget="badge" decoration-success="channel == 'whatsapp'"
+                       decoration-info="channel == 'email'"/>
+                <field name="contact"/>
+                <field name="campaign_id" optional="show"/>
+                <field name="kind" optional="show"/>
+                <field name="subject"/>
+                <field name="intent" widget="badge" optional="show"
+                       decoration-success="intent in ('interested', 'meeting_request', 'pricing_request', 'referral')"
+                       decoration-danger="intent in ('not_interested', 'unsubscribe')"
+                       decoration-warning="intent in ('objection', 'not_now')"/>
+                <field name="sentiment" optional="hide"/>
+                <field name="spam_score" optional="show" decoration-danger="spam_score &gt;= 4"
+                       decoration-warning="spam_score in (2, 3)"/>
+                <field name="variant" optional="hide"/>
+                <field name="open_count" string="Opens" optional="hide"/>
+                <field name="click_count" string="Clicks" optional="hide"/>
+                <field name="got_reply" optional="hide"/>
+                <field name="wa_ack" optional="hide"/>
+                <field name="ai_cost" optional="hide" sum="Total"/>
+                <field name="response_seconds" optional="hide" string="Response (s)"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'"
+                       decoration-success="state in ('sent', 'received')" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_message_view_form" model="ir.ui.view">
+        <field name="name">outreach.message.form</field>
+        <field name="model">outreach.message</field>
+        <field name="arch" type="xml">
+            <form string="Message">
+                <header>
+                    <button name="action_send_now" type="object" string="Approve &amp; Send" class="btn-primary"
+                            invisible="direction != 'out' or state not in ('pending', 'draft', 'failed')"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                    <button name="action_regenerate" type="object" string="Regenerate with AI"
+                            invisible="kind != 'outreach' or state not in ('pending', 'draft', 'failed')"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('pending', 'draft')"
+                            groups="baramej_ai_outreach.group_outreach_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_enrollment" type="object" class="oe_stat_button" icon="fa-user">
+                            <div class="o_stat_info"><span class="o_stat_text">Prospect</span></div>
+                        </button>
+                        <button name="action_open_lead" type="object" class="oe_stat_button" icon="fa-star">
+                            <div class="o_stat_info"><span class="o_stat_text">Lead</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <span class="badge text-bg-success me-2" invisible="direction != 'in'">Incoming</span>
+                        <span class="badge text-bg-primary me-2" invisible="direction != 'out'">Outgoing</span>
+                        <h2><field name="subject" placeholder="Subject" readonly="state not in ('pending', 'draft', 'failed')"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contact"/>
+                            <field name="email" widget="email"/>
+                            <field name="campaign_id"/>
+                            <field name="channel" widget="badge"/>
+                            <field name="kind"/>
+                            <field name="step_id" invisible="not step_id"/>
+                            <field name="template_id" invisible="not template_id"/>
+                            <field name="product_id" invisible="not product_id"/>
+                        </group>
+                        <group>
+                            <field name="sent_date" string="Date"/>
+                            <field name="wa_ack" invisible="channel != 'whatsapp' or direction != 'out'"/>
+                            <field name="wa_media_kind" invisible="not wa_media_kind"/>
+                            <field name="attachment_id" invisible="not attachment_id"/>
+                            <field name="variant" invisible="not variant"/>
+                            <field name="direction" invisible="1"/>
+                            <field name="intent" invisible="direction != 'in'"/>
+                            <field name="sentiment" invisible="direction != 'in'"/>
+                            <field name="confidence" widget="percentage" invisible="direction != 'in'"/>
+                            <field name="spam_score" invisible="direction != 'out'"/>
+                            <field name="word_count" invisible="direction != 'out'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not spam_flags or direction != 'out'">
+                        <strong>Deliverability warnings:</strong>
+                        <field name="spam_flags" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not failure_reason">
+                        <field name="failure_reason" nolabel="1"/>
+                    </div>
+                    <notebook>
+                        <page string="Email" name="email">
+                            <field name="body_html" readonly="1" invisible="state in ('pending', 'draft', 'failed') and direction == 'out'"/>
+                            <div invisible="not (state in ('pending', 'draft', 'failed') and direction == 'out')">
+                                <p class="text-muted small">Edit the plain text below (blank line = new paragraph). The signature and footer are added automatically.</p>
+                                <field name="body_text" nolabel="1" class="o_outreach_body_editor"/>
+                            </div>
+                        </page>
+                        <page string="AI Insights" name="ai">
+                            <group>
+                                <group>
+                                    <field name="ai_generated"/>
+                                    <field name="ai_model"/>
+                                    <field name="ai_tokens"/>
+                                    <field name="ai_cost"/>
+                                    <field name="needs_human" invisible="direction != 'in'"/>
+                                </group>
+                                <group>
+                                    <field name="open_count"/>
+                                    <field name="first_open_date"/>
+                                    <field name="click_count"/>
+                                    <field name="got_reply"/>
+                                    <field name="response_seconds" invisible="kind != 'ai_reply'"/>
+                                </group>
+                            </group>
+                            <field name="ai_summary" placeholder="AI notes"/>
+                        </page>
+                        <page string="Technical" name="technical" groups="base.group_no_one">
+                            <group>
+                                <field name="parent_id"/>
+                                <field name="mail_mail_id"/>
+                                <field name="mail_message_id"/>
+                                <field name="message_id_header"/>
+                                <field name="token"/>
+                                <field name="wa_gateway_id"/>
+                                <field name="wa_chat_id"/>
+                                <field name="wa_message_id"/>
+                                <field name="is_thread_reply"/>
+                                <field name="processed"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_message_view_search" model="ir.ui.view">
+        <field name="name">outreach.message.search</field>
+        <field name="model">outreach.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject"/>
+                <field name="contact"/>
+                <field name="campaign_id"/>
+                <field name="lead_id"/>
+                <field name="body_text" string="Content"/>
+                <filter name="pending" string="Awaiting Approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="drafts" string="Suggested Replies" domain="[('state', '=', 'draft'), ('direction', '=', 'out')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="incoming" string="Incoming" domain="[('direction', '=', 'in')]"/>
+                <filter name="whatsapp" string="WhatsApp" domain="[('channel', '=', 'whatsapp')]"/>
+                <filter name="email_channel" string="Email" domain="[('channel', '=', 'email')]"/>
+                <filter name="outgoing" string="Outgoing" domain="[('direction', '=', 'out')]"/>
+                <separator/>
+                <filter name="positive" string="Positive Replies"
+                        domain="[('intent', 'in', ('interested', 'meeting_request', 'pricing_request', 'referral'))]"/>
+                <filter name="needs_human" string="Needs Human" domain="[('needs_human', '=', True)]"/>
+                <filter name="spammy" string="Spam Risk" domain="[('spam_score', '&gt;=', 4)]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="date" string="Date" date="create_date"/>
+                <group>
+                    <filter name="group_campaign" string="Campaign" context="{'group_by': 'campaign_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_intent" string="Intent" context="{'group_by': 'intent'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_channel" string="Channel" context="{'group_by': 'channel'}"/>
+                    <filter name="group_template" string="Framework" context="{'group_by': 'template_id'}"/>
+                    <filter name="group_variant" string="A/B Variant" context="{'group_by': 'variant'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="outreach_message_view_graph" model="ir.ui.view">
+        <field name="name">outreach.message.graph</field>
+        <field name="model">outreach.message</field>
+        <field name="arch" type="xml">
+            <graph string="Messages" type="line">
+                <field name="create_date" interval="day"/>
+                <field name="direction" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="outreach_message_view_pivot" model="ir.ui.view">
+        <field name="name">outreach.message.pivot</field>
+        <field name="model">outreach.message</field>
+        <field name="arch" type="xml">
+            <pivot string="Messages Analysis">
+                <field name="campaign_id" type="row"/>
+                <field name="direction" type="col"/>
+                <field name="ai_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="outreach_message_action" model="ir.actions.act_window">
+        <field name="name">All Messages</field>
+        <field name="res_model">outreach.message</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <record id="outreach_message_action_pending" model="ir.actions.act_window">
+        <field name="name">Approval Queue</field>
+        <field name="res_model">outreach.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('direction', '=', 'out')]</field>
+        <field name="context">{'search_default_pending': 1, 'search_default_drafts': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to approve</p>
+            <p>Emails that need a human check (approval mode, spam risk, AI suggestions on handover) appear here.</p>
+        </field>
+    </record>
+
+    <record id="outreach_message_action_inbox" model="ir.actions.act_window">
+        <field name="name">Replies Inbox</field>
+        <field name="res_model">outreach.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('direction', '=', 'in')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No replies yet</p>
+            <p>Prospect replies are detected automatically and classified by the AI.</p>
+        </field>
+    </record>
+</odoo>

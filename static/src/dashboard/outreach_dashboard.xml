@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="baramej_ai_outreach.OutreachDashboard">
+        <div class="o_action o_outreach_dashboard h-100 overflow-auto">
+            <div class="o_od_header d-flex flex-wrap align-items-center gap-3 px-4 py-3">
+                <div class="me-auto">
+                    <h2 class="m-0"><i class="fa fa-rocket me-2 text-primary"/>AI Sales Outreach</h2>
+                    <div class="text-muted small">Autonomous prospecting powered by xAI Grok</div>
+                </div>
+                <select class="form-select w-auto" t-on-change="onCampaign">
+                    <option value="">All campaigns</option>
+                    <t t-if="state.data">
+                        <t t-foreach="state.data.campaign_options" t-as="c" t-key="c.id">
+                            <option t-att-value="c.id" t-att-selected="state.campaignId === c.id" t-esc="c.name"/>
+                        </t>
+                    </t>
+                </select>
+                <select class="form-select w-auto" t-on-change="onPeriod">
+                    <option value="7" t-att-selected="state.days === 7">Last 7 days</option>
+                    <option value="30" t-att-selected="state.days === 30">Last 30 days</option>
+                    <option value="90" t-att-selected="state.days === 90">Last 90 days</option>
+                </select>
+                <button class="btn btn-light" t-on-click="() => this.load()" title="Refresh"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-primary" t-on-click="() => this.newCampaign()"><i class="fa fa-plus me-1"/>New Campaign</button>
+            </div>
+
+            <t t-if="state.loading and !state.data">
+                <div class="p-5 text-center text-muted"><i class="fa fa-spinner fa-spin fa-2x"/></div>
+            </t>
+            <t t-elif="state.data">
+                <div class="px-4 pb-4">
+                    <!-- Action needed -->
+                    <div class="o_od_alerts d-flex flex-wrap gap-2 mb-3"
+                         t-if="kpis.pending or kpis.drafts or kpis.handovers or kpis.errors or disconnectedGateways.length">
+                        <t t-foreach="disconnectedGateways" t-as="gw" t-key="gw.id">
+                            <button class="btn btn-sm o_od_alert o_od_alert_danger" t-on-click="() => this.openGateway(gw.id)">
+                                <i class="fa fa-whatsapp me-1"/>WhatsApp "<t t-esc="gw.name"/>" is <b t-esc="gw.status_label"/> - reconnect
+                            </button>
+                        </t>
+                        <button t-if="kpis.pending" class="btn btn-sm o_od_alert o_od_alert_info" t-on-click="() => this.openPending()">
+                            <i class="fa fa-check-square-o me-1"/><b t-esc="kpis.pending"/> email(s) awaiting approval
+                        </button>
+                        <button t-if="kpis.drafts" class="btn btn-sm o_od_alert o_od_alert_warning" t-on-click="() => this.openDrafts()">
+                            <i class="fa fa-pencil me-1"/><b t-esc="kpis.drafts"/> suggested repl(ies) to review
+                        </button>
+                        <button t-if="kpis.handovers" class="btn btn-sm o_od_alert o_od_alert_success" t-on-click="() => this.openHandover()">
+                            <i class="fa fa-fire me-1"/><b t-esc="kpis.handovers"/> hot lead(s) handed over
+                        </button>
+                        <button t-if="kpis.errors" class="btn btn-sm o_od_alert o_od_alert_danger" t-on-click="() => this.openErrors()">
+                            <i class="fa fa-exclamation-triangle me-1"/><b t-esc="kpis.errors"/> prospect(s) in error
+                        </button>
+                    </div>
+
+                    <!-- KPI cards -->
+                    <div class="o_od_kpis mb-3">
+                        <div class="o_od_kpi" t-on-click="() => this.openActive()">
+                            <div class="o_od_kpi_label">Prospects in progress</div>
+                            <div class="o_od_kpi_value" t-esc="kpis.active_prospects"/>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.running"/> running campaign(s) · <t t-esc="kpis.queued"/> queued</div>
+                        </div>
+                        <div class="o_od_kpi" t-on-click="() => this.openSent()">
+                            <div class="o_od_kpi_label">Messages sent</div>
+                            <div class="o_od_kpi_value" t-esc="kpis.sent"/>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.email_sent"/> email · <t t-esc="kpis.wa_sent"/> WhatsApp · open <t t-esc="kpis.open_rate"/>%</div>
+                        </div>
+                        <div class="o_od_kpi o_od_kpi_wa" t-on-click="() => this.openWhatsapp()" t-if="state.data.gateways.length">
+                            <div class="o_od_kpi_label"><i class="fa fa-whatsapp me-1"/>WhatsApp</div>
+                            <div class="o_od_kpi_value"><t t-esc="kpis.wa_replies"/> <small class="fs-6 text-muted">replies</small></div>
+                            <div class="o_od_kpi_sub">
+                                Read <t t-esc="kpis.wa_read_rate"/>% ·
+                                <t t-foreach="state.data.gateways" t-as="gw" t-key="gw.id">
+                                    <span t-attf-class="o_od_gw_dot o_od_gw_#{gw.status}"/><t t-esc="gw.sent_today"/>/<t t-esc="gw.limit"/> today
+                                </t>
+                            </div>
+                        </div>
+                        <div class="o_od_kpi" t-on-click="() => this.openReplies()">
+                            <div class="o_od_kpi_label">Reply rate</div>
+                            <div class="o_od_kpi_value"><t t-esc="kpis.reply_rate"/>%</div>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.replies"/> replies · AI answers in <t t-esc="formatDuration(kpis.avg_response)"/></div>
+                        </div>
+                        <div class="o_od_kpi o_od_kpi_good" t-on-click="() => this.openReplies()">
+                            <div class="o_od_kpi_label">Positive replies</div>
+                            <div class="o_od_kpi_value" t-esc="kpis.positive"/>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.positive_rate"/>% of replies · <t t-esc="kpis.meetings"/> meeting req.</div>
+                        </div>
+                        <div class="o_od_kpi o_od_kpi_hot" t-on-click="() => this.openHandover()">
+                            <div class="o_od_kpi_label">Hot leads handed over</div>
+                            <div class="o_od_kpi_value" t-esc="kpis.handovers"/>
+                            <div class="o_od_kpi_sub">Ready for your sales team</div>
+                        </div>
+                        <div class="o_od_kpi" t-on-click="() => this.openLogs()">
+                            <div class="o_od_kpi_label">AI cost (USD)</div>
+                            <div class="o_od_kpi_value">$<t t-esc="formatCost(kpis.cost)"/></div>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.calls"/> calls · $<t t-esc="kpis.cost_per_reply"/>/reply</div>
+                        </div>
+                        <div class="o_od_kpi o_od_kpi_warn">
+                            <div class="o_od_kpi_label">Deliverability</div>
+                            <div class="o_od_kpi_value"><t t-esc="kpis.bounce_rate"/>%</div>
+                            <div class="o_od_kpi_sub"><t t-esc="kpis.bounces"/> bounces · <t t-esc="kpis.unsubs"/> unsubscribes</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Timeline -->
+                        <div class="col-xl-8">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title d-flex">
+                                    <span class="me-auto">Activity</span>
+                                    <span class="o_od_legend"><i class="o_od_dot" style="background:#c7d2fe"/>Sent</span>
+                                    <span class="o_od_legend"><i class="o_od_dot" style="background:#5b3cc4"/>Replies</span>
+                                    <span class="o_od_legend"><i class="o_od_dot" style="background:#16a34a"/>Positive</span>
+                                </div>
+                                <t t-set="c" t-value="chart"/>
+                                <svg t-att-viewBox="'0 0 ' + c.width + ' ' + c.height" class="w-100" preserveAspectRatio="none" style="height:220px">
+                                    <t t-foreach="c.grid" t-as="g" t-key="g_index">
+                                        <line t-att-x1="c.padL" t-att-x2="c.width" t-att-y1="g.y" t-att-y2="g.y" stroke="#eef0f4"/>
+                                        <text x="2" t-att-y="g.y + 4" font-size="10" fill="#9aa5b1" t-esc="g.value"/>
+                                    </t>
+                                    <t t-foreach="c.bars" t-as="b" t-key="b_index">
+                                        <rect t-att-x="b.x" t-att-y="b.y" t-att-width="b.w" t-att-height="b.h" rx="2" fill="#c7d2fe">
+                                            <title t-esc="b.label"/>
+                                        </rect>
+                                    </t>
+                                    <polyline t-att-points="c.linePoints" fill="none" stroke="#5b3cc4" stroke-width="2.2"/>
+                                    <polyline t-att-points="c.posPoints" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"/>
+                                    <t t-foreach="c.ticks" t-as="tk" t-key="tk_index">
+                                        <text t-att-x="tk.x" t-att-y="c.height - 6" font-size="10" fill="#9aa5b1" text-anchor="middle" t-esc="tk.label"/>
+                                    </t>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Funnel -->
+                        <div class="col-xl-4">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title">Conversion funnel</div>
+                                <t t-foreach="funnelRows" t-as="f" t-key="f_index">
+                                    <div class="mb-2">
+                                        <div class="d-flex small">
+                                            <span class="me-auto" t-esc="f.label"/>
+                                            <b t-esc="f.value"/>
+                                            <span class="text-muted ms-2" t-if="f.conv !== null">(<t t-esc="f.conv"/>% of contacted)</span>
+                                        </div>
+                                        <div class="o_od_bar"><div class="o_od_bar_fill" t-att-style="'width:' + f.pct + '%'"/></div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Intents -->
+                        <div class="col-xl-4">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title">What prospects say (AI intent)</div>
+                                <t t-if="!intentRows.length"><div class="text-muted small">No replies yet.</div></t>
+                                <t t-foreach="intentRows" t-as="r" t-key="r_index">
+                                    <div class="mb-2">
+                                        <div class="d-flex small">
+                                            <span class="me-auto" t-esc="r.label"/>
+                                            <b t-esc="r.count"/><span class="text-muted ms-2"><t t-esc="r.pct"/>%</span>
+                                        </div>
+                                        <div class="o_od_bar"><div class="o_od_bar_fill" t-att-style="'width:' + r.pct + '%;background:' + r.color"/></div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Campaigns -->
+                        <div class="col-xl-8">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title">Campaigns</div>
+                                <t t-if="!state.data.campaigns.length">
+                                    <div class="text-muted small">No campaign launched yet. <a href="#" t-on-click.prevent="() => this.newCampaign()">Create one</a>.</div>
+                                </t>
+                                <table class="table table-sm table-hover mb-0 o_od_table" t-if="state.data.campaigns.length">
+                                    <thead><tr>
+                                        <th>Campaign</th><th>Status</th><th class="text-end">Prospects</th><th class="text-end">Sent</th>
+                                        <th class="text-end">Today</th><th class="text-end">Reply %</th><th class="text-end">Positive</th>
+                                        <th class="text-end">Hot</th><th class="text-end">To approve</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="state.data.campaigns" t-as="cp" t-key="cp.id">
+                                            <tr class="cursor-pointer" t-on-click="() => this.openCampaign(cp.id)">
+                                                <td class="fw-bold" t-esc="cp.name"/>
+                                                <td><span t-attf-class="badge o_od_state_#{cp.state}" t-esc="cp.state_label"/></td>
+                                                <td class="text-end" t-esc="cp.enrolled"/>
+                                                <td class="text-end" t-esc="cp.sent"/>
+                                                <td class="text-end"><t t-esc="cp.sent_today"/>/<t t-esc="cp.limit"/></td>
+                                                <td class="text-end" t-esc="cp.reply_rate"/>
+                                                <td class="text-end text-success" t-esc="cp.positive"/>
+                                                <td class="text-end fw-bold" t-esc="cp.handover"/>
+                                                <td class="text-end" t-esc="cp.pending"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- Recent replies -->
+                        <div class="col-xl-8">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title">Latest replies</div>
+                                <t t-if="!state.data.recent.length"><div class="text-muted small">Replies will appear here as soon as prospects answer.</div></t>
+                                <t t-foreach="state.data.recent" t-as="m" t-key="m.id">
+                                    <div class="o_od_reply d-flex align-items-start gap-2" t-on-click="() => this.openMessage(m.id)">
+                                        <i t-attf-class="fa #{m.channel === 'whatsapp' ? 'fa-whatsapp text-success' : 'fa-envelope-o text-muted'} mt-1"
+                                           t-att-title="m.channel === 'whatsapp' ? 'WhatsApp' : 'Email'"/>
+                                        <span class="o_od_intent" t-att-style="'background:' + intentColor(m.intent_key)" t-esc="m.intent"/>
+                                        <div class="flex-grow-1 overflow-hidden">
+                                            <div class="d-flex"><b class="me-auto text-truncate" t-esc="m.contact"/><span class="text-muted small" t-esc="m.date"/></div>
+                                            <div class="small text-muted text-truncate" t-esc="m.campaign"/>
+                                            <div class="small" t-esc="m.summary"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Industries -->
+                        <div class="col-xl-4">
+                            <div class="o_od_card h-100">
+                                <div class="o_od_card_title">Best responding industries</div>
+                                <t t-if="!state.data.industries.length"><div class="text-muted small">Tag leads with an industry (or let AI research do it).</div></t>
+                                <t t-foreach="state.data.industries" t-as="ind" t-key="ind_index">
+                                    <div class="mb-2">
+                                        <div class="d-flex small">
+                                            <span class="me-auto" t-esc="ind.name"/>
+                                            <b><t t-esc="ind.rate"/>%</b>
+                                            <span class="text-muted ms-2">(<t t-esc="ind.replied"/>/<t t-esc="ind.contacted"/>)</span>
+                                        </div>
+                                        <div class="o_od_bar"><div class="o_od_bar_fill" t-att-style="'width:' + Math.max(2, ind.rate) + '%;background:#0d9488'"/></div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

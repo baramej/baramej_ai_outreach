@@ -1,0 +1,48 @@
+# WAHA - WhatsApp HTTP API gateway for Baramej AI Outreach
+# Docs: https://waha.devlike.pro
+#
+#   1. cp .env.example .env   and set strong secrets
+#   2. docker compose up -d
+#   3. In Odoo: AI Outreach > Configuration > WhatsApp Gateways > New
+#        WAHA URL = https://wa.your-domain.com   (or http://waha:3000 / http://localhost:3000 on the same host)
+#        WAHA API Key = value of WAHA_API_KEY_PLAIN below
+#      then click "Connect / Start Session" and scan the QR code with the outreach phone.
+services:
+  waha:
+    # Free Core edition (1 number, text only). For media (company profile PDF) and several numbers
+    # use WAHA Plus: docker login with your key, then image: devlikeapro/waha-plus
+    image: devlikeapro/waha:latest
+    container_name: waha
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WHATSAPP_DEFAULT_ENGINE: ${WAHA_ENGINE:-WEBJS}
+      WAHA_API_KEY: ${WAHA_API_KEY_PLAIN}
+      WAHA_DASHBOARD_ENABLED: "true"
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      TZ: Asia/Muscat
+    ports:
+      # Bound to localhost: publish it through an HTTPS reverse proxy (see Caddyfile) if Odoo runs elsewhere.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./sessions:/app/.sessions     # keeps the WhatsApp login across restarts
+      - ./media:/app/.media           # downloaded media (voice notes, images, documents)
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  # Optional HTTPS reverse proxy with automatic Let's Encrypt certificates.
+  # Point a DNS record (e.g. wa.baramej.com) to this server, set WAHA_DOMAIN in .env, then uncomment.
+  # caddy:
+  #   image: caddy:2
+  #   restart: unless-stopped
+  #   ports: ["80:80", "443:443"]
+  #   environment:
+  #     WAHA_DOMAIN: ${WAHA_DOMAIN}
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - ./caddy_data:/data
+  #   depends_on: [waha]

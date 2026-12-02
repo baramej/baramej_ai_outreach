@@ -1,0 +1,107 @@
+# Evolution API v2 - WhatsApp gateway (Baileys) for Baramej AI Outreach
+# Free, sends files / images (company profile PDF) and receives voice notes, images and documents.
+# Docs: https://doc.evolution-api.com
+#
+#   1. cp .env.example .env   and set strong secrets (openssl rand -hex 24)
+#   2. docker compose up -d                       (add  --profile whisper  to also run voice-note transcription)
+#   3. In Odoo: AI Outreach > Configuration > WhatsApp Gateways > New
+#        Engine            = Evolution API v2
+#        Server URL        = https://evo.your-domain.com   (or http://localhost:8080 on the same host)
+#        API Key           = EVOLUTION_API_KEY below
+#        Session/Instance  = baramej   (created automatically)
+#      click "Connect / Start Session" and scan the QR code with the outreach phone.
+#   4. (optional) Settings > WhatsApp > Voice notes: enable, URL http://localhost:9000/v1 (or http://whisper:9000/v1)
+services:
+  evolution:
+    # Pinned: 2.3.x is fully open. Newer major builds may require licence activation - test before upgrading.
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: evolution
+    restart: unless-stopped
+    depends_on: [evolution-postgres, evolution-redis]
+    ports:
+      # Bound to localhost: publish it through an HTTPS reverse proxy (see Caddyfile) if Odoo runs elsewhere.
+      - "127.0.0.1:8080:8080"
+    environment:
+      SERVER_URL: ${EVOLUTION_SERVER_URL:-http://localhost:8080}
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: "true"
+      DEL_INSTANCE: "false"
+      LANGUAGE: en
+      TZ: Asia/Muscat
+      CONFIG_SESSION_PHONE_CLIENT: Baramej
+      CONFIG_SESSION_PHONE_NAME: Chrome
+      QRCODE_LIMIT: "30"
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:${EVOLUTION_DB_PASSWORD}@evolution-postgres:5432/evolution?schema=public
+      DATABASE_CONNECTION_CLIENT_NAME: evolution_baramej
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
+      DATABASE_SAVE_MESSAGE_UPDATE: "true"
+      DATABASE_SAVE_DATA_CONTACTS: "true"
+      DATABASE_SAVE_DATA_CHATS: "true"
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: redis://evolution-redis:6379/6
+      CACHE_REDIS_PREFIX_KEY: evolution
+      CACHE_REDIS_SAVE_INSTANCES: "false"
+      CACHE_LOCAL_ENABLED: "false"
+      WEBHOOK_GLOBAL_ENABLED: "false"          # Odoo sets a webhook per instance
+      LOG_LEVEL: ERROR,WARN,INFO
+    volumes:
+      - evolution_instances:/evolution/instances
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  evolution-postgres:
+    image: postgres:16-alpine
+    container_name: evolution-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_PASSWORD: ${EVOLUTION_DB_PASSWORD}
+      POSTGRES_DB: evolution
+    volumes:
+      - evolution_pg:/var/lib/postgresql/data
+
+  evolution-redis:
+    image: redis:7-alpine
+    container_name: evolution-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - evolution_redis:/data
+
+  # Voice-note transcription (OpenAI-compatible Whisper server). Start with:  docker compose --profile whisper up -d
+  whisper:
+    image: hwdsl2/whisper-server
+    container_name: whisper
+    restart: unless-stopped
+    profiles: ["whisper"]
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_LANGUAGE: auto
+      WHISPER_THREADS: ${WHISPER_THREADS:-2}
+      WHISPER_API_KEY: ${WHISPER_API_KEY:-}
+    volumes:
+      - whisper_data:/var/lib/whisper
+
+  # Optional HTTPS reverse proxy with automatic Let's Encrypt certificates.
+  # caddy:
+  #   image: caddy:2
+  #   restart: unless-stopped
+  #   ports: ["80:80", "443:443"]
+  #   environment:
+  #     EVOLUTION_DOMAIN: ${EVOLUTION_DOMAIN}
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - ./caddy_data:/data
+  #   depends_on: [evolution]
+
+volumes:
+  evolution_instances:
+  evolution_pg:
+  evolution_redis:
+  whisper_data:

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="kb_company_profile" model="outreach.knowledge">
+        <field name="name">Baramej company profile</field>
+        <field name="category">company</field>
+        <field name="priority">1</field>
+        <field name="sequence">1</field>
+        <field name="content"><![CDATA[
+<p>Baramej&reg; (Business &amp; Digital Technology Center L.L.C - BDTC) is an Omani IT consulting and software development company founded in 2008, headquartered in Muscat with international branches.</p>
+<p>Two service lines: IT consulting (digital strategy, enterprise architecture, cybersecurity, data-centre consulting) and software solutions (Odoo ERP, custom modules, web and mobile apps).</p>
+<p>Credentials: ISO certified and CSA-CCM certified; official Odoo partner; accredited service provider with the Oman Tax Authority; partner of EPI Singapore for data-centre certification and consulting.</p>
+<p>Clients: government entities and private-sector organisations in Oman and the region.</p>
+<p>Own products built on Odoo 19/20: Property Management System and Asset Management System. The team also delivers several mobile apps.</p>
+]]></field>
+    </record>
+
+    <record id="kb_pricing_policy" model="outreach.knowledge">
+        <field name="name">Pricing &amp; commercial policy</field>
+        <field name="category">policy</field>
+        <field name="priority">1</field>
+        <field name="sequence">2</field>
+        <field name="content"><![CDATA[
+<p>Never quote prices, day rates, licence costs, discounts or timelines in emails. Every project is scoped individually (modules, users, integrations, data migration, Odoo Community vs Enterprise).</p>
+<p>When asked about pricing: thank them, explain that pricing depends on scope, and propose a short discovery call so the team can prepare tailored options. A salesperson takes over from there.</p>
+<p>Never promise delivery dates, guarantees or contractual terms.</p>
+]]></field>
+    </record>
+
+    <record id="kb_engagement_process" model="outreach.knowledge">
+        <field name="name">How a Baramej engagement works</field>
+        <field name="category">process</field>
+        <field name="sequence">10</field>
+        <field name="content"><![CDATA[
+<p>1. Discovery call (20-30 minutes) to understand needs. 2. Tailored demo of the relevant solution. 3. Scoping and proposal. 4. Implementation: analysis, configuration, customisation, data migration, training. 5. Go-live and ongoing support.</p>
+<p>Deployment options: Odoo Online, Odoo.sh, or on-premise / private cloud depending on the client's IT and compliance needs.</p>
+<p>Arabic and English interfaces are supported; Odoo supports right-to-left Arabic.</p>
+]]></field>
+    </record>
+
+    <record id="kb_faq_odoo" model="outreach.knowledge">
+        <field name="name">FAQ - Odoo</field>
+        <field name="category">faq</field>
+        <field name="sequence">20</field>
+        <field name="content"><![CDATA[
+<p><b>Community or Enterprise?</b> Baramej works with both. Community is open source with no licence fee; Enterprise adds official Odoo features and support with a per-user subscription paid to Odoo. The right choice depends on required features - discussed during discovery.</p>
+<p><b>Can it integrate with our existing systems?</b> Yes, Odoo provides APIs and Baramej builds custom integrations; feasibility is confirmed during scoping.</p>
+<p><b>Can you customise?</b> Yes, Baramej has in-house developers who build custom Odoo modules.</p>
+<p><b>Do you migrate data?</b> Yes, data migration from spreadsheets or legacy systems is part of implementation.</p>
+<p><b>Do you provide support after go-live?</b> Yes, ongoing support and maintenance are available.</p>
+]]></field>
+    </record>
+
+    <record id="kb_objections" model="outreach.knowledge">
+        <field name="name">Objection handling playbook</field>
+        <field name="category">objection</field>
+        <field name="sequence">30</field>
+        <field name="content"><![CDATA[
+<p><b>"We already have a system."</b> Acknowledge it. Ask what works well and what is missing; many clients use Baramej to extend or integrate rather than replace. Offer a short comparison call.</p>
+<p><b>"No budget right now."</b> Respect it. Offer to share how others phase implementation, and ask when budgeting happens; agree to reconnect then.</p>
+<p><b>"Send me more information."</b> Share the relevant brochure link if available, plus one sentence on why it is relevant to them, and ask one qualifying question.</p>
+<p><b>"I'm not the right person."</b> Thank them and politely ask who handles ERP / IT / operations decisions.</p>
+<p><b>"Not interested."</b> Thank them, do not push, close the loop politely.</p>
+<p><b>"Is this automated?"</b> Answer honestly that you use tools to help manage outreach and that a member of the team is happy to talk personally.</p>
+]]></field>
+    </record>
+
+    <record id="kb_property_details" model="outreach.knowledge">
+        <field name="name">Property Management - details</field>
+        <field name="category">product</field>
+        <field name="product_id" ref="product_property_management"/>
+        <field name="sequence">40</field>
+        <field name="content"><![CDATA[
+<p>Covers: properties, buildings, floors and units; tenants and owners; lease contracts with renewal and termination; rent schedules and automatic invoicing; security deposits; post-dated cheque (PDC) registration, deposit and clearing; maintenance requests linked to units; occupancy and arrears dashboards; integrated accounting.</p>
+<p>Suitable for commercial and residential portfolios and endowment (waqf) property portfolios.</p>
+]]></field>
+    </record>
+
+    <record id="kb_asset_details" model="outreach.knowledge">
+        <field name="name">Asset Management - details</field>
+        <field name="category">product</field>
+        <field name="product_id" ref="product_asset_management"/>
+        <field name="sequence">41</field>
+        <field name="content"><![CDATA[
+<p>Covers: central asset register; categories and locations; barcode / QR labels; custody assignment to employees or departments; transfers; depreciation integrated with accounting; preventive and corrective maintenance; disposal; audit trail and reports.</p>
+]]></field>
+    </record>
+
+    <record id="kb_tax_details" model="outreach.knowledge">
+        <field name="name">Tax compliance &amp; e-invoicing - details</field>
+        <field name="category">product</field>
+        <field name="product_id" ref="product_tax_einvoicing"/>
+        <field name="sequence">42</field>
+        <field name="content"><![CDATA[
+<p>Baramej is an accredited service provider with the Oman Tax Authority. We review invoicing processes, configure VAT correctly in Odoo and support e-invoicing readiness and integration.</p>
+<p>Do not state specific regulatory deadlines or legal obligations unless they are written in this knowledge base; invite the prospect to a call to review their situation.</p>
+]]></field>
+    </record>
+
+    <record id="kb_why_baramej" model="outreach.knowledge">
+        <field name="name">Why Baramej - selling points vs. other systems</field>
+        <field name="category">objection</field>
+        <field name="priority">1</field>
+        <field name="sequence">3</field>
+        <field name="usage_note">Use when the prospect already has a system (Focus, Tally, SAP, Excel, local software...) or says everything works fine.</field>
+        <field name="content"><![CDATA[
+<p><b>Open source foundation:</b> our solutions run on Odoo. Odoo Community is open source with no licence fees, so there is no vendor lock-in.</p>
+<p><b>You own your system:</b> the source code of the custom modules we build can be handed over to the client, so you are never dependent on one vendor for changes.</p>
+<p><b>Fully customisable:</b> our in-house developers tailor screens, workflows and reports to how the client actually works - changes in days, not months.</p>
+<p><b>One integrated platform:</b> property management, accounting, CRM, inventory, HR, asset management and mobile apps in the same system - no re-typing between tools.</p>
+<p><b>Local team in Muscat:</b> Arabic and English, on-site support, an official Odoo partner, ISO and CSA-CCM certified, accredited service provider with the Oman Tax Authority.</p>
+<p><b>Easy move:</b> we migrate data from the current system or spreadsheets, and can run alongside the current system during the transition.</p>
+<p><b>Typical gaps worth asking about (do not assume, ask):</b> post-dated cheque follow-up and reminders, lease renewal alerts, owner/portfolio reports, maintenance history per unit, tenant self-service, mobile access, cost and speed of customisations, licence costs per user.</p>
+<p><b>Rules:</b> never criticise a competitor by name or state facts about their product. Contrast on the points above and ask what they would improve.</p>
+]]></field>
+    </record>
+</odoo>

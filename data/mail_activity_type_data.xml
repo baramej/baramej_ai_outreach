@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_ai_handover" model="mail.activity.type">
+        <field name="name">AI Handover</field>
+        <field name="summary">Hot lead from AI Outreach - take over the conversation</field>
+        <field name="icon">fa-handshake-o</field>
+        <field name="decoration_type">warning</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">crm.lead</field>
+        <field name="sequence">3</field>
+    </record>
+</odoo>

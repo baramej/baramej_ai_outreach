@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="campaign_sample_property" model="outreach.campaign">
+        <field name="name">Email - Property Management (Sample)</field>
+        <field name="objective">meeting</field>
+        <field name="description">Introduce the Baramej Property Management System to property owners, developers and property management companies in Oman. Goal: book a 20-30 minute discovery call / demo.</field>
+        <field name="product_ids" eval="[(6, 0, [ref('product_property_management'), ref('product_tax_einvoicing')])]"/>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_real_estate'), ref('industry_facility')])]"/>
+        <field name="tone">consultative</field>
+        <field name="daily_limit">40</field>
+        <field name="warmup" eval="True"/>
+        <field name="handover_tag_ids" eval="[(6, 0, [ref('crm_tag_ai_outreach')])]"/>
+    </record>
+    <record id="campaign_sample_step1" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_property"/>
+        <field name="sequence">1</field>
+        <field name="name">Intro - PAS</field>
+        <field name="step_type">initial</field>
+        <field name="template_id" ref="tpl_pas"/>
+        <field name="delay_days">0</field>
+        <field name="thread_mode">new</field>
+    </record>
+    <record id="campaign_sample_step2" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_property"/>
+        <field name="sequence">2</field>
+        <field name="name">Bump</field>
+        <field name="step_type">follow_up</field>
+        <field name="template_id" ref="tpl_bump"/>
+        <field name="delay_days">3</field>
+        <field name="thread_mode">reply</field>
+    </record>
+    <record id="campaign_sample_step3" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_property"/>
+        <field name="sequence">3</field>
+        <field name="name">Credentials</field>
+        <field name="step_type">follow_up</field>
+        <field name="template_id" ref="tpl_social_proof"/>
+        <field name="delay_days">4</field>
+        <field name="thread_mode">new</field>
+    </record>
+    <record id="campaign_sample_step4" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_property"/>
+        <field name="sequence">4</field>
+        <field name="name">Right person?</field>
+        <field name="step_type">follow_up</field>
+        <field name="template_id" ref="tpl_referral"/>
+        <field name="delay_days">5</field>
+        <field name="thread_mode">reply</field>
+    </record>
+    <record id="campaign_sample_step5" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_property"/>
+        <field name="sequence">5</field>
+        <field name="name">Break-up</field>
+        <field name="step_type">breakup</field>
+        <field name="template_id" ref="tpl_breakup"/>
+        <field name="delay_days">6</field>
+        <field name="thread_mode">reply</field>
+    </record>
+    <!-- WhatsApp-only sample: short, human messages, no subject lines. -->
+    <record id="campaign_sample_whatsapp" model="outreach.campaign">
+        <field name="name">WhatsApp - Property Management (Sample)</field>
+        <field name="objective">meeting</field>
+        <field name="description">WhatsApp sequence for property owners, developers and property management companies in Oman. Short, friendly, human messages that start a conversation about how they manage rent collection, PDCs, renewals and maintenance today, then introduce the Baramej Property Management System. Goal: a short call or demo.</field>
+        <field name="product_ids" eval="[(6, 0, [ref('product_property_management')])]"/>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_real_estate'), ref('industry_facility')])]"/>
+        <field name="tone">friendly</field>
+        <field name="daily_limit">20</field>
+        <field name="warmup" eval="True"/>
+        <field name="wa_fallback">skip</field>
+        <field name="handover_tag_ids" eval="[(6, 0, [ref('crm_tag_ai_outreach')])]"/>
+    </record>
+    <record id="campaign_wa_step1" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_whatsapp"/>
+        <field name="sequence">1</field>
+        <field name="name">Opener - friendly question</field>
+        <field name="channel">whatsapp</field>
+        <field name="step_type">initial</field>
+        <field name="template_id" ref="tpl_question"/>
+        <field name="delay_days">0</field>
+        <field name="thread_mode">new</field>
+        <field name="instructions">Greet them by time of day, say who you are in one line (Baramej, Muscat), then ask ONE easy question about how they manage their properties today (rent, PDCs, renewals). No pitch, no meeting request, no links.</field>
+    </record>
+    <record id="campaign_wa_step2" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_whatsapp"/>
+        <field name="sequence">2</field>
+        <field name="name">Gentle bump</field>
+        <field name="channel">whatsapp</field>
+        <field name="step_type">follow_up</field>
+        <field name="template_id" ref="tpl_bump"/>
+        <field name="delay_days">2</field>
+        <field name="thread_mode">reply</field>
+        <field name="instructions">One or two lines only. Friendly nudge on the previous question, add one concrete pain point property teams in Oman face (missed PDC dates, renewal reminders, owner reports).</field>
+    </record>
+    <record id="campaign_wa_step3" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_whatsapp"/>
+        <field name="sequence">3</field>
+        <field name="name">Value + company profile</field>
+        <field name="channel">whatsapp</field>
+        <field name="step_type">follow_up</field>
+        <field name="template_id" ref="tpl_value_add"/>
+        <field name="delay_days">3</field>
+        <field name="thread_mode">reply</field>
+        <field name="instructions">Share one specific benefit of the Baramej Property Management System and one differentiator (open source, source code handed over, fully customisable, local Omani team). If a file is attached to this step (e.g. company profile PDF), mention it in one short line. Only now may you offer a short 15-minute call.</field>
+    </record>
+    <record id="campaign_wa_step4" model="outreach.campaign.step">
+        <field name="campaign_id" ref="campaign_sample_whatsapp"/>
+        <field name="sequence">4</field>
+        <field name="name">Close the loop</field>
+        <field name="channel">whatsapp</field>
+        <field name="step_type">breakup</field>
+        <field name="template_id" ref="tpl_breakup"/>
+        <field name="delay_days">5</field>
+        <field name="thread_mode">reply</field>
+        <field name="instructions">Polite last message: you will not follow up again, they can message this number any time. Warm and short, no guilt.</field>
+    </record>
+</odoo>

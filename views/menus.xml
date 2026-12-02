@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_outreach_root" name="AI Outreach" sequence="9"
+              web_icon="baramej_ai_outreach,static/description/icon.png"
+              groups="baramej_ai_outreach.group_outreach_user"/>
+
+    <menuitem id="menu_outreach_dashboard" name="Dashboard" parent="menu_outreach_root"
+              action="outreach_dashboard_action" sequence="1"/>
+
+    <menuitem id="menu_outreach_campaigns" name="Campaigns" parent="menu_outreach_root"
+              action="outreach_campaign_action" sequence="10"/>
+
+    <menuitem id="menu_outreach_engagement" name="Engagement" parent="menu_outreach_root" sequence="20"/>
+    <menuitem id="menu_outreach_prospects" name="Prospects" parent="menu_outreach_engagement"
+              action="outreach_enrollment_action" sequence="1"/>
+    <menuitem id="menu_outreach_handover" name="Hot Leads" parent="menu_outreach_engagement"
+              action="outreach_enrollment_action_handover" sequence="2"/>
+    <menuitem id="menu_outreach_inbox" name="Replies Inbox" parent="menu_outreach_engagement"
+              action="outreach_message_action_inbox" sequence="3"/>
+    <menuitem id="menu_outreach_approvals" name="Approval Queue" parent="menu_outreach_engagement"
+              action="outreach_message_action_pending" sequence="4"/>
+    <menuitem id="menu_outreach_messages" name="All Messages" parent="menu_outreach_engagement"
+              action="outreach_message_action" sequence="5"/>
+    <menuitem id="menu_outreach_leads" name="CRM Leads" parent="menu_outreach_engagement"
+              action="crm.crm_lead_all_leads" sequence="6"/>
+
+    <menuitem id="menu_outreach_content" name="AI Content" parent="menu_outreach_root" sequence="30"
+              groups="baramej_ai_outreach.group_outreach_manager"/>
+    <menuitem id="menu_outreach_products" name="Solutions &amp; Products" parent="menu_outreach_content"
+              action="outreach_product_action" sequence="1"/>
+    <menuitem id="menu_outreach_knowledge" name="Knowledge Base" parent="menu_outreach_content"
+              action="outreach_knowledge_action" sequence="2"/>
+    <menuitem id="menu_outreach_templates" name="Email Frameworks" parent="menu_outreach_content"
+              action="outreach_template_action" sequence="3"/>
+    <menuitem id="menu_outreach_industries" name="Industries" parent="menu_outreach_content"
+              action="outreach_industry_action" sequence="4"/>
+    <menuitem id="menu_outreach_preview" name="Preview AI Email" parent="menu_outreach_content"
+              action="outreach_preview_wizard_action" sequence="5"/>
+
+    <menuitem id="menu_outreach_config" name="Configuration" parent="menu_outreach_root" sequence="90"
+              groups="baramej_ai_outreach.group_outreach_manager"/>
+    <menuitem id="menu_outreach_settings" name="Settings" parent="menu_outreach_config"
+              action="outreach_config_settings_action" sequence="1"/>
+    <menuitem id="menu_outreach_whatsapp" name="WhatsApp Gateways" parent="menu_outreach_config"
+              action="outreach_whatsapp_gateway_action" sequence="2"/>
+    <menuitem id="menu_outreach_suppression" name="Do Not Contact" parent="menu_outreach_config"
+              action="outreach_suppression_action" sequence="2"/>
+    <menuitem id="menu_outreach_logs" name="AI Usage &amp; Logs" parent="menu_outreach_config"
+              action="outreach_ai_log_action" sequence="3"/>
+</odoo>

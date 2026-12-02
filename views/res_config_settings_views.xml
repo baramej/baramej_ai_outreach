@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_outreach" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ai.outreach</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Outreach" string="AI Outreach" name="baramej_ai_outreach"
+                     groups="baramej_ai_outreach.group_outreach_manager">
+                    <block title="xAI Grok Connection" name="xai">
+                        <setting string="xAI API Key" help="Create a key at console.x.ai. Billed per token by xAI (separate from Grok chat subscriptions).">
+                            <field name="outreach_xai_api_key" password="True" placeholder="xai-..."/>
+                            <div class="mt-2">
+                                <button name="action_outreach_test_connection" type="object" string="Save &amp; Test Connection"
+                                        icon="oi-arrow-right" class="btn-link"/>
+                                <button name="action_outreach_speed_test" type="object" string="Test AI Speed"
+                                        icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting string="Models" help="Writing model is used for outreach emails, research and follow-ups. Reply model (optional) for classifying and answering replies.">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="outreach_xai_model" class="col-lg-4 o_light_label"/><field name="outreach_xai_model"/></div>
+                                <div class="row"><label for="outreach_xai_reply_model" class="col-lg-4 o_light_label"/><field name="outreach_xai_reply_model" placeholder="Same as writing model"/></div>
+                                <div class="row"><label for="outreach_xai_base_url" class="col-lg-4 o_light_label"/><field name="outreach_xai_base_url"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Generation" help="Higher temperature = more creative, lower = more consistent.">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="outreach_xai_temperature" class="col-lg-4 o_light_label"/><field name="outreach_xai_temperature"/></div>
+                                <div class="row"><label for="outreach_xai_timeout" class="col-lg-4 o_light_label"/><field name="outreach_xai_timeout"/></div>
+                                <div class="row"><label for="outreach_ai_persona" class="col-lg-4 o_light_label"/><field name="outreach_ai_persona" placeholder="e.g. You are warm, concise and never salesy."/></div>
+                            </div>
+                        </setting>
+                        <setting string="Cost Tracking" help="Token prices used to estimate AI cost in dashboards (check your xAI pricing).">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="outreach_price_in" class="col-lg-4 o_light_label"/><field name="outreach_price_in"/></div>
+                                <div class="row"><label for="outreach_price_out" class="col-lg-4 o_light_label"/><field name="outreach_price_out"/></div>
+                                <div class="row"><label for="outreach_log_retention" class="col-lg-4 o_light_label"/><field name="outreach_log_retention"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Automation" name="automation">
+                        <setting string="Outreach approval" help="Default for campaigns set to 'Use global setting'.">
+                            <field name="outreach_approval_mode" widget="radio"/>
+                        </setting>
+                        <setting string="Reply handling" help="What happens when the AI has written an answer to a prospect.">
+                            <field name="outreach_reply_mode" widget="radio"/>
+                        </setting>
+                        <setting string="Hand over to a human when the prospect is..." help="The AI stops and creates an activity for the salesperson.">
+                            <div class="content-group">
+                                <div><field name="outreach_handover_interested"/><label for="outreach_handover_interested"/></div>
+                                <div><field name="outreach_handover_meeting"/><label for="outreach_handover_meeting"/></div>
+                                <div><field name="outreach_handover_pricing"/><label for="outreach_handover_pricing"/></div>
+                                <div><field name="outreach_handover_referral"/><label for="outreach_handover_referral"/></div>
+                                <div><field name="outreach_handover_objection"/><label for="outreach_handover_objection"/></div>
+                                <div><field name="outreach_handover_negative"/><label for="outreach_handover_negative"/></div>
+                                <div class="mt-2"><field name="outreach_handover_ack"/><label for="outreach_handover_ack"/></div>
+                                <div><field name="outreach_ai_after_handover"/><label for="outreach_ai_after_handover"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Conversation limits" help="Safety limits for autonomous conversations.">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="outreach_confidence_threshold" class="col-lg-6 o_light_label"/><field name="outreach_confidence_threshold"/></div>
+                                <div class="row"><label for="outreach_max_ai_replies" class="col-lg-6 o_light_label"/><field name="outreach_max_ai_replies"/></div>
+                                <div class="row"><label for="outreach_followup_days" class="col-lg-6 o_light_label"/><field name="outreach_followup_days"/></div>
+                                <div class="row"><label for="outreach_max_followups" class="col-lg-6 o_light_label"/><field name="outreach_max_followups"/></div>
+                                <div class="row"><label for="outreach_snooze_days" class="col-lg-6 o_light_label"/><field name="outreach_snooze_days"/></div>
+                                <div class="row"><label for="outreach_max_persuasion" class="col-lg-6 o_light_label"/><field name="outreach_max_persuasion"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Reply speed" help="Replies are processed the moment they arrive. Use a non-reasoning Reply Model (e.g. grok-4.20-0309-non-reasoning) for the fastest answers.">
+                            <div class="content-group">
+                                <div class="row mt-2"><label for="outreach_reply_debounce" class="col-lg-8 o_light_label"/><field name="outreach_reply_debounce"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Courtesy" help="Behaviour with uninterested prospects and language.">
+                            <div class="content-group">
+                                <div><field name="outreach_polite_close"/><label for="outreach_polite_close"/></div>
+                                <div><field name="outreach_suppress_not_interested"/><label for="outreach_suppress_not_interested"/></div>
+                                <div><field name="outreach_mirror_language"/><label for="outreach_mirror_language"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="WhatsApp (WAHA / Evolution API)" name="whatsapp">
+                        <setting string="WhatsApp numbers" help="Connect a WhatsApp number through your self-hosted WAHA or Evolution API server (chosen per gateway).">
+                            <button name="action_outreach_open_gateways" type="object" string="Manage WhatsApp Gateways"
+                                    icon="oi-arrow-right" class="btn-link"/>
+                        </setting>
+                        <setting string="Phone numbers" help="Country code added to local numbers (Oman = 968).">
+                            <field name="outreach_wa_country_code"/>
+                        </setting>
+                        <setting string="Unknown senders" help="Create a CRM lead (and a to-do) when someone not in a campaign messages your WhatsApp number.">
+                            <field name="outreach_wa_create_leads"/>
+                            <div class="mt-2" invisible="not outreach_wa_create_leads">
+                                <field name="outreach_wa_ai_reply_unknown"/><label for="outreach_wa_ai_reply_unknown"/>
+                                <div class="mt-1" invisible="not outreach_wa_ai_reply_unknown">
+                                    <label for="outreach_wa_inbound_campaign_id" class="o_light_label me-2"/>
+                                    <field name="outreach_wa_inbound_campaign_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Hot lead alerts" help="Send the salesperson (phone on their user profile) a WhatsApp alert on every handover.">
+                            <field name="outreach_wa_notify_handover"/>
+                            <div class="mt-2" invisible="not outreach_wa_notify_handover">
+                                <field name="outreach_wa_notify_numbers" placeholder="+96891234567, +96899876543"/>
+                            </div>
+                        </setting>
+                        <setting string="Opt-out line" help="Optional line added to the first WhatsApp message. Leave empty for natural messages - STOP replies are honoured anyway.">
+                            <field name="outreach_wa_optout_line"/>
+                        </setting>
+                        <setting string="Voice notes (Whisper)" help="Transcribe WhatsApp voice notes so the AI can answer them. Without it, a voice note is handed over to a salesperson.">
+                            <field name="outreach_whisper_enabled"/>
+                            <div class="content-group mt-2" invisible="not outreach_whisper_enabled">
+                                <div class="row mt-1">
+                                    <label for="outreach_whisper_url" class="col-lg-4 o_light_label"/>
+                                    <field name="outreach_whisper_url" placeholder="http://whisper:9000/v1"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="outreach_whisper_api_key" class="col-lg-4 o_light_label"/>
+                                    <field name="outreach_whisper_api_key" password="True"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="outreach_whisper_model" class="col-lg-4 o_light_label"/>
+                                    <field name="outreach_whisper_model"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="outreach_whisper_language" class="col-lg-4 o_light_label"/>
+                                    <field name="outreach_whisper_language" placeholder="auto"/>
+                                </div>
+                                <button name="action_outreach_test_whisper" type="object" string="Test Whisper"
+                                        icon="fa-microphone" class="btn-link mt-2"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Deliverability &amp; Reporting" name="deliverability">
+                        <setting string="Global daily limit" help="Maximum sequence emails per day across all campaigns (0 = unlimited).">
+                            <field name="outreach_global_daily_limit"/>
+                        </setting>
+                        <setting string="Spam guard" help="Emails with a heuristic spam score at or above this value always go to the approval queue.">
+                            <field name="outreach_spam_threshold"/>
+                        </setting>
+                        <setting string="Unsubscribe footer" help="HTML footer added to sequence emails. Use {unsubscribe_url}.">
+                            <field name="outreach_unsubscribe_footer" placeholder="Not relevant? &lt;a href=&quot;{unsubscribe_url}&quot;&gt;Unsubscribe&lt;/a&gt;"/>
+                        </setting>
+                        <setting string="Daily digest" help="Email a daily summary to AI Outreach administrators.">
+                            <field name="outreach_digest_enabled"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="outreach_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'baramej_ai_outreach', 'bin_size': False}</field>
+    </record>
+</odoo>

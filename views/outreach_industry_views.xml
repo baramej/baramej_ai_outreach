@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_industry_view_list" model="ir.ui.view">
+        <field name="name">outreach.industry.list</field>
+        <field name="model">outreach.industry</field>
+        <field name="arch" type="xml">
+            <list string="Industries">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="keywords" optional="show"/>
+                <field name="product_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="lead_count" string="Leads"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_industry_view_form" model="ir.ui.view">
+        <field name="name">outreach.industry.form</field>
+        <field name="model">outreach.industry</field>
+        <field name="arch" type="xml">
+            <form string="Industry">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-star">
+                            <field name="lead_count" widget="statinfo" string="Leads"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Real Estate"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="keywords" placeholder="real estate, property, leasing"/>
+                            <field name="product_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="AI Guidance" name="guidance">
+                            <group>
+                                <field name="description"/>
+                                <field name="pain_points" placeholder="One pain point per line"/>
+                                <field name="messaging_notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_industry_action" model="ir.actions.act_window">
+        <field name="name">Industries</field>
+        <field name="res_model">outreach.industry</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the industries you target</p>
+            <p>Pain points and messaging guidance per industry make every AI email relevant.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_outreach" model="ir.ui.view">
+        <field name="name">crm.lead.form.ai.outreach</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_outreach" type="object" class="oe_stat_button" icon="fa-paper-plane"
+                        invisible="not outreach_enrollment_count" groups="sales_team.group_sale_salesman">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="outreach_score"/></span>
+                        <span class="o_stat_text">AI Outreach</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Outreach" name="ai_outreach" groups="sales_team.group_sale_salesman">
+                    <div class="d-flex gap-2 mb-3">
+                        <button name="action_outreach_research" type="object" string="Research with AI"
+                                class="btn-primary" icon="fa-magic"
+                                groups="baramej_ai_outreach.group_outreach_user"/>
+                        <button name="action_outreach_enroll" type="object" string="Enroll in Campaign"
+                                class="btn-secondary" icon="fa-paper-plane"
+                                groups="baramej_ai_outreach.group_outreach_user"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="outreach_industry_id"/>
+                            <field name="outreach_product_ids" widget="many2many_tags"/>
+                            <field name="outreach_fit_score" widget="progressbar"/>
+                            <field name="outreach_research_date"/>
+                        </group>
+                        <group>
+                            <field name="outreach_status"/>
+                            <field name="outreach_score"/>
+                            <field name="outreach_enrollment_count" invisible="1"/>
+                            <field name="outreach_fit_reason"/>
+                        </group>
+                    </group>
+                    <group string="Company Research">
+                        <field name="outreach_research" nolabel="1" colspan="2"
+                               placeholder="Click 'Research with AI' to analyse the company's website."/>
+                    </group>
+                    <group>
+                        <group string="Pain Points">
+                            <field name="outreach_pain_points" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Personalisation Hooks">
+                            <field name="outreach_hooks" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_outreach" model="ir.ui.view">
+        <field name="name">crm.lead.search.ai.outreach</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="outreach_industry_id"/>
+                <separator/>
+                <filter name="outreach_engaged" string="AI Outreach Engaged" domain="[('outreach_score', '&gt;=', 15)]"/>
+                <filter name="outreach_not_enrolled" string="Not in AI Outreach"
+                        domain="[('outreach_enrollment_ids', '=', False)]"/>
+                <filter name="group_outreach_industry" string="Industry (Outreach)"
+                        context="{'group_by': 'outreach_industry_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_opp_outreach" model="ir.ui.view">
+        <field name="name">crm.lead.search.opp.ai.outreach</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="outreach_industry_id"/>
+                <filter name="outreach_engaged" string="AI Outreach Engaged" domain="[('outreach_score', '&gt;=', 15)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_crm_lead_outreach_enroll" model="ir.actions.server">
+        <field name="name">Enroll in AI Outreach</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list,kanban,form</field>
+        <field name="group_ids" eval="[(4, ref('baramej_ai_outreach.group_outreach_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_outreach_enroll()</field>
+    </record>
+
+    <record id="action_crm_lead_outreach_research" model="ir.actions.server">
+        <field name="name">Research with AI (Outreach)</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('baramej_ai_outreach.group_outreach_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_outreach_research()</field>
+    </record>
+</odoo>

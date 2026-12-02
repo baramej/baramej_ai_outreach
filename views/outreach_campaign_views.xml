@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_campaign_view_kanban" model="ir.ui.view">
+        <field name="name">outreach.campaign.kanban</field>
+        <field name="model">outreach.campaign</field>
+        <field name="arch" type="xml">
+            <kanban class="o_outreach_campaign_kanban" default_group_by="state" group_create="false"
+                    records_draggable="false">
+                <field name="color"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="open" class="dropdown-item">Edit</a>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <span class="badge text-bg-success" invisible="state != 'running'">
+                                <i class="fa fa-circle me-1" title="Running"/>Live
+                            </span>
+                        </div>
+                        <field name="product_ids" widget="many2many_tags" class="mt-1"/>
+                        <div class="row g-1 mt-2 text-center">
+                            <div class="col-3">
+                                <div class="fw-bold"><field name="enrolled_count"/></div>
+                                <div class="small text-muted">Prospects</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="fw-bold"><field name="sent_count"/></div>
+                                <div class="small text-muted">Sent</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="fw-bold"><field name="reply_rate"/>%</div>
+                                <div class="small text-muted">Reply</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="fw-bold text-success"><field name="handover_count"/></div>
+                                <div class="small text-muted">Hot</div>
+                            </div>
+                        </div>
+                        <footer class="mt-2">
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <div class="small text-muted ms-auto">
+                                Today <field name="sent_today"/>/<field name="effective_daily_limit"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="outreach_campaign_view_list" model="ir.ui.view">
+        <field name="name">outreach.campaign.list</field>
+        <field name="model">outreach.campaign</field>
+        <field name="arch" type="xml">
+            <list string="Campaigns">
+                <field name="name"/>
+                <field name="objective" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="enrolled_count" string="Prospects"/>
+                <field name="sent_count" string="Sent"/>
+                <field name="open_rate" string="Open %" optional="hide"/>
+                <field name="reply_rate" string="Reply %"/>
+                <field name="positive_count" string="Positive"/>
+                <field name="handover_count" string="Hot"/>
+                <field name="ai_cost" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'"
+                       decoration-warning="state == 'paused'" decoration-muted="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_campaign_view_form" model="ir.ui.view">
+        <field name="name">outreach.campaign.form</field>
+        <field name="model">outreach.campaign</field>
+        <field name="arch" type="xml">
+            <form string="Campaign">
+                <header>
+                    <button name="action_launch" type="object" string="Launch Campaign" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_pause" type="object" string="Pause" invisible="state != 'running'"/>
+                    <button name="action_resume" type="object" string="Resume" class="btn-primary"
+                            invisible="state != 'paused'"/>
+                    <button name="action_open_enroll_wizard" type="object" string="Add Leads"
+                            invisible="state == 'done'"/>
+                    <button name="action_run_now" type="object" string="Process Now" invisible="state != 'running'"
+                            help="Process due prospects immediately (respects the sending window)."/>
+                    <button name="action_run_now" type="object" string="Process Now (ignore window)"
+                            invisible="state != 'running'" context="{'ignore_window': True}"
+                            groups="baramej_ai_outreach.group_outreach_manager"/>
+                    <button name="action_done" type="object" string="Complete" invisible="state in ('draft', 'done')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <div class="alert alert-info mb-0" role="alert" invisible="not has_whatsapp_steps or whatsapp_gateway_id">
+                    This campaign has WhatsApp steps: select a WhatsApp number in <b>Sender &amp; Delivery</b>.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_enrollments" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="enrolled_count" widget="statinfo" string="Prospects"/>
+                        </button>
+                        <button name="action_view_messages" type="object" class="oe_stat_button" icon="fa-paper-plane">
+                            <field name="sent_count" widget="statinfo" string="Sent"/>
+                        </button>
+                        <button name="action_view_replied" type="object" class="oe_stat_button" icon="fa-reply">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="reply_rate"/>%</span>
+                                <span class="o_stat_text">Reply Rate</span>
+                            </div>
+                        </button>
+                        <button name="action_view_handover" type="object" class="oe_stat_button" icon="fa-fire">
+                            <field name="handover_count" widget="statinfo" string="Hot Leads"/>
+                        </button>
+                        <button name="action_view_pending" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                                invisible="not pending_count">
+                            <field name="pending_count" widget="statinfo" string="To Approve"/>
+                        </button>
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-star">
+                            <div class="o_stat_info"><span class="o_stat_text">CRM Leads</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Real Estate - Property Management Q1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="objective"/>
+                            <field name="product_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="industry_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="language"/>
+                            <field name="tone"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="salesperson_id" widget="many2one_avatar_user"/>
+                            <field name="team_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sequence" name="sequence">
+                            <field name="step_ids" context="{'default_campaign_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="channel"/>
+                                    <field name="step_type"/>
+                                    <field name="template_id" options="{'no_create': True}"/>
+                                    <field name="delay_days"/>
+                                    <field name="thread_mode" invisible="channel == 'whatsapp'"/>
+                                    <field name="attachment_id" optional="hide" invisible="channel != 'whatsapp'"
+                                           options="{'no_create': True}"/>
+                                    <field name="condition" optional="hide"/>
+                                    <field name="product_id" optional="hide"/>
+                                    <field name="instructions" optional="hide"/>
+                                    <field name="sent_count" string="Sent"/>
+                                    <field name="reply_rate" string="Reply %"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small mt-2">
+                                Each step waits "Wait (days)" after the previous one. The sequence stops automatically
+                                as soon as the prospect replies - the AI then takes over the conversation.
+                            </div>
+                        </page>
+                        <page string="AI Brief" name="brief">
+                            <group>
+                                <field name="description" placeholder="What is this campaign about, who is it for, what should the prospect do?"/>
+                                <field name="custom_instructions" placeholder="e.g. Mention our upcoming webinar on 12 March. Never mention competitors."/>
+                                <field name="cta_url" widget="url" placeholder="https://..."/>
+                            </group>
+                        </page>
+                        <page string="Sender &amp; Delivery" name="delivery">
+                            <group>
+                                <group string="Sender">
+                                    <field name="sender_name" placeholder="Defaults to sender's name"/>
+                                    <field name="email_from" placeholder="name@outreach-domain.com"/>
+                                    <field name="reply_to" placeholder="Leave empty (recommended)"/>
+                                    <field name="mail_server_id"/>
+                                </group>
+                                <group string="Schedule">
+                                    <field name="tz"/>
+                                    <label for="hour_from" string="Sending Hours"/>
+                                    <div class="o_row">
+                                        <field name="hour_from" widget="float_time" class="oe_inline"/> to
+                                        <field name="hour_to" widget="float_time" class="oe_inline"/>
+                                    </div>
+                                    <label for="day_mon" string="Sending Days"/>
+                                    <div class="d-flex flex-wrap"><span class="d-inline-flex align-items-center me-2"><field name="day_sun" nolabel="1"/><span class="ms-1">Sun</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_mon" nolabel="1"/><span class="ms-1">Mon</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_tue" nolabel="1"/><span class="ms-1">Tue</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_wed" nolabel="1"/><span class="ms-1">Wed</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_thu" nolabel="1"/><span class="ms-1">Thu</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_fri" nolabel="1"/><span class="ms-1">Fri</span></span><span class="d-inline-flex align-items-center me-2"><field name="day_sat" nolabel="1"/><span class="ms-1">Sat</span></span></div>
+                                </group>
+                                <group string="Volume">
+                                    <field name="daily_limit"/>
+                                    <field name="warmup"/>
+                                    <field name="warmup_start" invisible="not warmup"/>
+                                    <field name="warmup_increment" invisible="not warmup"/>
+                                    <field name="effective_daily_limit" string="Today's Limit"/>
+                                    <field name="sent_today"/>
+                                </group>
+                                <group string="Tracking">
+                                    <field name="track_opens"/>
+                                    <field name="track_clicks"/>
+                                </group>
+                                <group string="WhatsApp">
+                                    <field name="whatsapp_gateway_id"/>
+                                    <field name="wa_fallback"/>
+                                    <field name="has_whatsapp_steps" invisible="1"/>
+                                </group>
+                            </group>
+                            <label for="signature"/>
+                            <field name="signature" placeholder="Leave empty to use the sender's Odoo signature"/>
+                        </page>
+                        <page string="Automation" name="automation">
+                            <group>
+                                <group string="AI Behaviour">
+                                    <field name="approval_mode"/>
+                                    <field name="reply_mode"/>
+                                    <field name="auto_research"/>
+                                    <field name="ab_test"/>
+                                    <field name="skip_other_campaigns"/>
+                                </group>
+                                <group string="Hot Lead Handover">
+                                    <field name="handover_stage_id"/>
+                                    <field name="handover_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </group>
+                                <group string="Auto-enrollment" colspan="2">
+                                    <field name="auto_enroll"/>
+                                    <field name="lead_domain" widget="domain" options="{'model': 'crm.lead', 'in_dialog': True}"/>
+                                    <button name="action_enroll_from_filter" type="object" string="Enroll Matching Leads Now"
+                                            class="btn-secondary" colspan="2" invisible="state == 'done'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Results" name="results">
+                            <group>
+                                <group string="Engagement">
+                                    <field name="active_count"/>
+                                    <field name="sent_count"/>
+                                    <field name="open_rate"/>
+                                    <field name="click_count"/>
+                                    <field name="replied_count"/>
+                                    <field name="reply_rate"/>
+                                </group>
+                                <group string="Outcomes">
+                                    <field name="positive_count"/>
+                                    <field name="positive_rate"/>
+                                    <field name="handover_count"/>
+                                    <field name="bounce_count"/>
+                                    <field name="bounce_rate"/>
+                                    <field name="unsubscribe_count"/>
+                                    <field name="ai_cost"/>
+                                </group>
+                                <group string="A/B Subject Test" invisible="not ab_test">
+                                    <field name="variant_a_rate"/>
+                                    <field name="variant_b_rate"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_campaign_view_search" model="ir.ui.view">
+        <field name="name">outreach.campaign.search</field>
+        <field name="model">outreach.campaign</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <field name="industry_ids"/>
+                <field name="user_id"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="my" string="My Campaigns" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_objective" string="Objective" context="{'group_by': 'objective'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="outreach_campaign_action" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="res_model">outreach.campaign</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first AI outreach campaign</p>
+            <p>Choose the solutions to promote, a sequence of email frameworks and let the AI write, send, reply and follow up.</p>
+        </field>
+    </record>
+</odoo>

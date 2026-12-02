@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_preview_wizard_view_form" model="ir.ui.view">
+        <field name="name">outreach.preview.wizard.form</field>
+        <field name="model">outreach.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Preview AI Email">
+                <group>
+                    <group>
+                        <field name="campaign_id" options="{'no_create': True}"/>
+                        <field name="step_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="lead_id" options="{'no_create': True}"/>
+                        <field name="generated" invisible="1"/>
+                    </group>
+                </group>
+                <div invisible="not generated">
+                    <h3><field name="subject" nolabel="1"/></h3>
+                    <div class="border rounded p-3 mb-3 bg-white">
+                        <field name="body_html" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="spam_score"/>
+                            <field name="spam_flags"/>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </div>
+                <div class="text-muted small">Nothing is sent or saved: this only shows what the AI would write right now.</div>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate Preview" class="btn-primary"
+                            invisible="generated"/>
+                    <button name="action_generate" type="object" string="Regenerate" class="btn-primary"
+                            invisible="not generated"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_preview_wizard_action" model="ir.actions.act_window">
+        <field name="name">Preview AI Email</field>
+        <field name="res_model">outreach.preview.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

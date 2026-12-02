@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_template_view_kanban" model="ir.ui.view">
+        <field name="name">outreach.template.kanban</field>
+        <field name="model">outreach.template</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="step_type" class="o_kanban_small_column" group_create="false">
+                <field name="color"/>
+                <field name="use_ai"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="framework" class="text-muted small"/>
+                        <div class="d-flex justify-content-between mt-2 small">
+                            <span><field name="word_min"/>-<field name="word_max"/> words</span>
+                            <span invisible="not use_ai" class="badge text-bg-primary">AI</span>
+                            <span invisible="use_ai" class="badge text-bg-secondary">Static</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1 small text-muted">
+                            <span>Sent: <field name="sent_count"/></span>
+                            <span>Reply: <field name="reply_rate"/>%</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="outreach_template_view_list" model="ir.ui.view">
+        <field name="name">outreach.template.list</field>
+        <field name="model">outreach.template</field>
+        <field name="arch" type="xml">
+            <list string="Email Frameworks">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="framework"/>
+                <field name="step_type"/>
+                <field name="tone" optional="show"/>
+                <field name="cta_style" optional="hide"/>
+                <field name="use_ai" widget="boolean_toggle"/>
+                <field name="sent_count"/>
+                <field name="reply_rate" string="Reply %"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_template_view_form" model="ir.ui.view">
+        <field name="name">outreach.template.form</field>
+        <field name="model">outreach.template</field>
+        <field name="arch" type="xml">
+            <form string="Email Framework">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_messages" type="object" class="oe_stat_button" icon="fa-paper-plane">
+                            <field name="sent_count" widget="statinfo" string="Sent"/>
+                        </button>
+                        <button name="action_view_messages" type="object" class="oe_stat_button" icon="fa-reply">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="reply_rate"/>%</span>
+                                <span class="o_stat_text">Reply rate</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="framework"/>
+                            <field name="step_type"/>
+                            <field name="use_ai" widget="boolean_toggle"/>
+                        </group>
+                        <group invisible="not use_ai">
+                            <field name="tone"/>
+                            <field name="cta_style"/>
+                            <label for="word_min" string="Length (words)"/>
+                            <div class="o_row">
+                                <field name="word_min" class="oe_inline"/> - <field name="word_max" class="oe_inline"/>
+                            </div>
+                        </group>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="description" placeholder="When to use this framework..."/>
+                    <notebook>
+                        <page string="AI Blueprint" name="ai" invisible="not use_ai">
+                            <group>
+                                <field name="structure" placeholder="1. Greeting...&#10;2. Problem...&#10;3. ..."/>
+                                <field name="subject_guidelines"/>
+                                <field name="example_subject"/>
+                                <field name="example_body"/>
+                            </group>
+                        </page>
+                        <page string="Static Content" name="static" invisible="use_ai">
+                            <div class="alert alert-info" role="alert">
+                                Placeholders: {{first_name}} {{company}} {{product}} {{industry}} {{sender_name}} {{city}}
+                            </div>
+                            <group>
+                                <field name="static_subject"/>
+                                <field name="static_body"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_template_action" model="ir.actions.act_window">
+        <field name="name">Email Frameworks</field>
+        <field name="res_model">outreach.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a cold-email framework</p>
+            <p>Frameworks give the AI a proven structure (PAS, AIDA, break-up...) for every step.</p>
+        </field>
+    </record>
+</odoo>

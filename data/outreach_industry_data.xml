@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="industry_real_estate" model="outreach.industry">
+        <field name="name">Real Estate &amp; Property</field>
+        <field name="sequence">1</field>
+        <field name="keywords">real estate, property, leasing, landlord, developer, towers, rental, awqaf, waqf</field>
+        <field name="description">Property owners, developers, landlords, property management companies and endowment (waqf) portfolios.</field>
+        <field name="pain_points">- Lease contracts, renewals and rent schedules tracked in spreadsheets
+- Post-dated cheques (PDCs) and collections hard to follow up
+- Maintenance requests handled by phone / WhatsApp with no history
+- No real-time view of occupancy, arrears and unit profitability
+- Manual tenant invoicing and VAT compliance effort</field>
+        <field name="messaging_notes">Speak about occupancy, collections, PDC follow-up, tenant experience and portfolio visibility. Concrete, operational language.</field>
+    </record>
+    <record id="industry_facility" model="outreach.industry">
+        <field name="name">Facility Management &amp; Maintenance</field>
+        <field name="sequence">2</field>
+        <field name="keywords">facility management, FM, maintenance, MEP, AMC, cleaning, services</field>
+        <field name="description">FM providers, maintenance contractors and companies running annual maintenance contracts (AMC).</field>
+        <field name="pain_points">- Work orders and preventive maintenance not tracked systematically
+- AMC visits, SLAs and warranties managed manually
+- Technicians lack a mobile tool; job cards on paper
+- Asset history and spare parts consumption invisible</field>
+        <field name="messaging_notes">Focus on SLA compliance, preventive maintenance, technician productivity and mobile job cards.</field>
+    </record>
+    <record id="industry_government" model="outreach.industry">
+        <field name="name">Government &amp; Public Sector</field>
+        <field name="sequence">3</field>
+        <field name="keywords">ministry, authority, government, public, municipality, council, royal</field>
+        <field name="description">Ministries, authorities and public establishments in Oman driving digital transformation.</field>
+        <field name="pain_points">- Digital transformation targets (Oman Vision 2040) with limited internal capacity
+- Legacy systems, paper workflows and siloed data
+- Asset registers and fixed-asset tracking requirements
+- Cybersecurity, data-centre and compliance standards to meet</field>
+        <field name="messaging_notes">Formal, respectful tone. Reference Vision 2040, local presence, certifications and compliance. Never pushy.</field>
+    </record>
+    <record id="industry_oil_gas" model="outreach.industry">
+        <field name="name">Oil, Gas &amp; Energy</field>
+        <field name="sequence">4</field>
+        <field name="keywords">oil, gas, energy, petroleum, utilities, power, renewables</field>
+        <field name="description">Operators, service companies and energy suppliers.</field>
+        <field name="pain_points">- Large distributed asset bases requiring maintenance and traceability
+- Contractor, procurement and inventory complexity
+- Strict HSE and audit requirements</field>
+        <field name="messaging_notes">Emphasise asset lifecycle, traceability, reliability and compliance.</field>
+    </record>
+    <record id="industry_retail" model="outreach.industry">
+        <field name="name">Retail, Wholesale &amp; Distribution</field>
+        <field name="sequence">5</field>
+        <field name="keywords">retail, wholesale, trading, distribution, FMCG, supermarket, shop</field>
+        <field name="description">Trading companies, wholesalers, distributors and retailers.</field>
+        <field name="pain_points">- Inventory inaccuracies across warehouses and branches
+- Disconnected POS, accounting and purchasing
+- Customer ordering by phone instead of a portal / app
+- VAT and upcoming e-invoicing obligations</field>
+        <field name="messaging_notes">Talk about stock accuracy, order-to-cash speed, customer portal / mobile ordering and tax compliance.</field>
+    </record>
+    <record id="industry_manufacturing" model="outreach.industry">
+        <field name="name">Manufacturing &amp; Industrial</field>
+        <field name="sequence">6</field>
+        <field name="keywords">manufacturing, factory, industrial, production, lighting, fabrication</field>
+        <field name="description">Factories and industrial producers.</field>
+        <field name="pain_points">- Production planning and BoM managed in spreadsheets
+- Machine maintenance downtime
+- Costing and inventory valuation not accurate
+- Quality and ISO documentation effort</field>
+        <field name="messaging_notes">Focus on production visibility, costing accuracy, maintenance and ISO-ready processes.</field>
+    </record>
+    <record id="industry_construction" model="outreach.industry">
+        <field name="name">Construction &amp; Contracting</field>
+        <field name="sequence">7</field>
+        <field name="keywords">construction, contracting, engineering, civil, projects, EPC</field>
+        <field name="description">Contractors and engineering firms running projects.</field>
+        <field name="pain_points">- Project costs and progress billing tracked manually
+- Equipment and asset utilisation unknown
+- Procurement and subcontractor control</field>
+        <field name="messaging_notes">Project cost control, equipment tracking and procurement discipline.</field>
+    </record>
+    <record id="industry_healthcare" model="outreach.industry">
+        <field name="name">Healthcare</field>
+        <field name="sequence">8</field>
+        <field name="keywords">hospital, clinic, healthcare, medical, pharmacy, polyclinic</field>
+        <field name="description">Hospitals, clinics, pharmacies and medical suppliers.</field>
+        <field name="pain_points">- Medical equipment asset tracking and maintenance
+- Inventory of consumables and expiry control
+- Patient engagement through mobile channels</field>
+        <field name="messaging_notes">Patient experience, equipment uptime and inventory control. Careful, trustworthy tone.</field>
+    </record>
+    <record id="industry_education" model="outreach.industry">
+        <field name="name">Education &amp; Training</field>
+        <field name="sequence">9</field>
+        <field name="keywords">school, university, college, academy, training, education</field>
+        <field name="description">Schools, universities and training institutes.</field>
+        <field name="pain_points">- Campus assets and facilities maintenance
+- Fragmented finance, HR and student systems
+- Need for parent / student mobile apps</field>
+        <field name="messaging_notes">Administrative efficiency, campus assets and digital engagement of students and parents.</field>
+    </record>
+    <record id="industry_hospitality" model="outreach.industry">
+        <field name="name">Hospitality &amp; Tourism</field>
+        <field name="sequence">10</field>
+        <field name="keywords">hotel, resort, tourism, restaurant, hospitality, travel</field>
+        <field name="description">Hotels, resorts, restaurant groups and tourism operators.</field>
+        <field name="pain_points">- Property and equipment maintenance across sites
+- Guest-facing mobile experience
+- Purchasing and inventory across outlets</field>
+        <field name="messaging_notes">Guest experience, maintenance responsiveness and multi-outlet control.</field>
+    </record>
+    <record id="industry_logistics" model="outreach.industry">
+        <field name="name">Logistics &amp; Transport</field>
+        <field name="sequence">11</field>
+        <field name="keywords">logistics, transport, shipping, freight, warehouse, fleet, port</field>
+        <field name="description">Logistics providers, transporters and warehouse operators.</field>
+        <field name="pain_points">- Warehouse operations without barcode / WMS discipline
+- Fleet and equipment maintenance tracking
+- Customer tracking portals and driver apps</field>
+        <field name="messaging_notes">Warehouse accuracy, fleet uptime and real-time visibility for customers.</field>
+    </record>
+    <record id="industry_finance" model="outreach.industry">
+        <field name="name">Banking, Finance &amp; Insurance</field>
+        <field name="sequence">12</field>
+        <field name="keywords">bank, finance, insurance, investment, holding, leasing</field>
+        <field name="description">Banks, insurers, investment and holding companies.</field>
+        <field name="pain_points">- Strict security and cloud compliance requirements
+- Branch and IT asset management
+- Digital customer channels</field>
+        <field name="messaging_notes">Security, compliance (ISO / CSA-CCM), governance and reliability.</field>
+    </record>
+    <record id="industry_sme" model="outreach.industry">
+        <field name="name">SMEs &amp; General Business</field>
+        <field name="sequence">20</field>
+        <field name="keywords">company, LLC, SME, services, trading</field>
+        <field name="description">Small and medium businesses across sectors.</field>
+        <field name="pain_points">- Growing on spreadsheets and disconnected tools
+- VAT and e-invoicing compliance pressure
+- Limited in-house IT team</field>
+        <field name="messaging_notes">Simple, practical, cost-conscious. One clear outcome per email.</field>
+    </record>
+</odoo>

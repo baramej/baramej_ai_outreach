@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_product_view_kanban" model="ir.ui.view">
+        <field name="name">outreach.product.kanban</field>
+        <field name="model">outreach.product</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="color"/>
+                <templates>
+                    <t t-name="card" class="flex-column">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="tagline" class="text-muted small mt-1"/>
+                        <field name="industry_ids" widget="many2many_tags" class="mt-2"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="outreach_product_view_list" model="ir.ui.view">
+        <field name="name">outreach.product.list</field>
+        <field name="model">outreach.product</field>
+        <field name="arch" type="xml">
+            <list string="Solutions">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="tagline"/>
+                <field name="industry_ids" widget="many2many_tags" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_product_view_form" model="ir.ui.view">
+        <field name="name">outreach.product.form</field>
+        <field name="model">outreach.product</field>
+        <field name="arch" type="xml">
+            <form string="Solution">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Property Management System"/></h1>
+                        <field name="tagline" placeholder="One-line value proposition" class="text-muted"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="industry_ids" widget="many2many_tags"/>
+                            <field name="landing_url" widget="url"/>
+                            <field name="brochure_url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pitch Content" name="pitch">
+                            <group>
+                                <field name="description"/>
+                                <field name="key_benefits" placeholder="One benefit per line"/>
+                                <field name="features" placeholder="One feature per line"/>
+                                <field name="differentiators"/>
+                            </group>
+                        </page>
+                        <page string="Proof &amp; ICP" name="proof">
+                            <group>
+                                <field name="proof_points" placeholder="Only real, approved references and results"/>
+                                <field name="ideal_customer"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_product_action" model="ir.actions.act_window">
+        <field name="name">Solutions &amp; Products</field>
+        <field name="res_model">outreach.product</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Describe the solutions the AI can pitch</p>
+        </field>
+    </record>
+</odoo>

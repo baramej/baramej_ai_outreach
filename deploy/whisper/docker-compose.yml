@@ -1,0 +1,23 @@
+# Stand-alone Whisper server for WhatsApp voice notes (use it with WAHA, or if Evolution runs elsewhere).
+#   docker compose up -d
+#   Odoo > AI Outreach > Settings > WhatsApp > Voice notes:
+#       URL     = http://localhost:9000/v1   (http://whisper:9000/v1 from another container)
+#       API Key = WHISPER_API_KEY below   (or: docker exec whisper whisper_manage --getkey)
+#       Model   = whisper-1   (the server uses WHISPER_MODEL)
+#   then click "Test Whisper".
+services:
+  whisper:
+    image: hwdsl2/whisper-server
+    container_name: whisper
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}   # base (light) | small (recommended for Arabic) | medium (best on CPU)
+      WHISPER_LANGUAGE: auto
+      WHISPER_THREADS: ${WHISPER_THREADS:-2}
+      WHISPER_API_KEY: ${WHISPER_API_KEY:-}
+    volumes:
+      - whisper_data:/var/lib/whisper
+volumes:
+  whisper_data:

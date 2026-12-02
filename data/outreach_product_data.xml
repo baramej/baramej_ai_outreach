@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_property_management" model="outreach.product">
+        <field name="name">Property Management System (Odoo)</field>
+        <field name="sequence">1</field>
+        <field name="tagline">Run your whole property portfolio - leases, rent, PDCs and maintenance - in one Odoo platform.</field>
+        <field name="description">Baramej's property management solution built on Odoo 19/20. It manages properties, buildings and units, tenants, lease contracts and renewals, rent invoicing and collections, post-dated cheques, maintenance requests and owner / portfolio reporting, fully integrated with Odoo Accounting.</field>
+        <field name="key_benefits">Full visibility of occupancy, arrears and income per unit
+Automated rent schedules, invoices and renewal reminders
+PDC tracking from receipt to deposit and clearing
+Maintenance requests tracked end-to-end with history per unit
+One integrated system instead of spreadsheets and separate tools</field>
+        <field name="features">Property / building / unit hierarchy
+Lease contracts, renewals, terminations
+Rent invoicing and collections, VAT-ready
+Post-dated cheque (PDC) management
+Maintenance requests and work orders
+Dashboards and portfolio reports</field>
+        <field name="differentiators">Built and supported locally in Oman by an Odoo partner
+Arabic / English, adaptable to Omani practices (PDCs, waqf / endowment portfolios)
+Delivered by an ISO and CSA-CCM certified company</field>
+        <field name="ideal_customer">Real-estate owners and developers, property management companies, endowment / waqf portfolios, holding companies with rental assets.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_real_estate'), ref('industry_facility'), ref('industry_government'), ref('industry_finance')])]"/>
+    </record>
+
+    <record id="product_asset_management" model="outreach.product">
+        <field name="name">Asset Management System (Odoo)</field>
+        <field name="sequence">2</field>
+        <field name="tagline">Know where every asset is, what it costs and when it needs maintenance.</field>
+        <field name="description">An Odoo 19/20 based asset management module covering the asset register, tagging, location and custody tracking, depreciation, maintenance planning and disposal, integrated with accounting and inventory.</field>
+        <field name="key_benefits">Single, auditable asset register
+Fewer lost or idle assets thanks to custody and location tracking
+Preventive maintenance reduces downtime
+Accurate depreciation integrated with accounting</field>
+        <field name="features">Asset register and categories
+Barcode / QR tagging and custody
+Transfers, check-in / check-out
+Depreciation boards
+Preventive and corrective maintenance
+Disposal and audit trail</field>
+        <field name="differentiators">Local Odoo partner with implementation and support in Oman
+Tailored to public-sector and enterprise audit requirements</field>
+        <field name="ideal_customer">Government entities, oil &amp; gas, healthcare, education, manufacturing and any organisation with large fixed-asset bases.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_government'), ref('industry_oil_gas'), ref('industry_healthcare'), ref('industry_education'), ref('industry_manufacturing'), ref('industry_construction'), ref('industry_logistics')])]"/>
+    </record>
+
+    <record id="product_odoo_erp" model="outreach.product">
+        <field name="name">Odoo ERP Implementation</field>
+        <field name="sequence">3</field>
+        <field name="tagline">One integrated ERP for finance, sales, inventory, purchasing, HR and more - implemented by a local Odoo partner.</field>
+        <field name="description">End-to-end Odoo implementation (Community or Enterprise, versions 19/20): business analysis, configuration, custom module development, data migration, integrations, training and ongoing support.</field>
+        <field name="key_benefits">Replace spreadsheets and disconnected tools with one system
+Real-time reporting across departments
+Custom modules where standard Odoo is not enough
+Local support and training</field>
+        <field name="features">Accounting and VAT
+Sales, CRM, purchasing, inventory and warehouse
+Manufacturing, HR, payroll, helpdesk
+Custom development and integrations
+Data migration, training, support</field>
+        <field name="differentiators">Odoo partner headquartered in Muscat (company founded in 2008)
+In-house developers for custom modules and integrations
+Experience with government and private sector clients</field>
+        <field name="ideal_customer">Trading, distribution, manufacturing, services and growing SMEs.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_retail'), ref('industry_manufacturing'), ref('industry_construction'), ref('industry_logistics'), ref('industry_sme'), ref('industry_hospitality')])]"/>
+    </record>
+
+    <record id="product_mobile_apps" model="outreach.product">
+        <field name="name">Custom Mobile App Development</field>
+        <field name="sequence">4</field>
+        <field name="tagline">Native-quality iOS and Android apps for your customers, field teams or staff - connected to your systems.</field>
+        <field name="description">Design and development of cross-platform mobile apps (iOS and Android) for customer engagement, field service, ordering, portals and internal operations, with integration to Odoo or other back-ends.</field>
+        <field name="key_benefits">Reach customers directly on their phones
+Digitise field and service work
+Integrated with your ERP / back-office data
+One team from design to publication and support</field>
+        <field name="features">UX / UI design
+Cross-platform development (iOS and Android)
+Back-end and Odoo integration
+App store publication and maintenance</field>
+        <field name="differentiators">Local team in Oman delivering several live mobile apps
+Odoo integration expertise</field>
+        <field name="ideal_customer">Retail, services, hospitality, healthcare, government entities wanting digital channels.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_retail'), ref('industry_hospitality'), ref('industry_healthcare'), ref('industry_education'), ref('industry_government'), ref('industry_facility'), ref('industry_logistics')])]"/>
+    </record>
+
+    <record id="product_tax_einvoicing" model="outreach.product">
+        <field name="name">Tax Compliance &amp; E-Invoicing (OTA Accredited)</field>
+        <field name="sequence">5</field>
+        <field name="tagline">Get ready for Oman's tax and e-invoicing requirements with an Oman Tax Authority accredited service provider.</field>
+        <field name="description">Baramej is an accredited service provider with the Oman Tax Authority (OTA). We help businesses make their invoicing and ERP processes compliant, including VAT configuration and e-invoicing readiness and integration.</field>
+        <field name="key_benefits">Work with an OTA accredited service provider
+Reduce compliance risk and manual effort
+ERP and invoicing processes ready for e-invoicing</field>
+        <field name="features">Compliance readiness assessment
+VAT and invoicing configuration in Odoo
+E-invoicing integration support</field>
+        <field name="differentiators">Accredited service provider with the Oman Tax Authority
+Combined tax-compliance and ERP expertise</field>
+        <field name="ideal_customer">Any VAT-registered business in Oman, especially trading, wholesale, retail and manufacturing.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_retail'), ref('industry_manufacturing'), ref('industry_sme'), ref('industry_construction'), ref('industry_real_estate'), ref('industry_hospitality')])]"/>
+    </record>
+
+    <record id="product_it_consulting" model="outreach.product">
+        <field name="name">IT Consulting &amp; Digital Transformation</field>
+        <field name="sequence">6</field>
+        <field name="tagline">Strategy, architecture and execution for digital transformation - from roadmap to data centre.</field>
+        <field name="description">IT consulting services including digital strategy and roadmaps, enterprise architecture, cybersecurity and compliance, data-centre consulting and certification (in partnership with EPI Singapore), and programme delivery.</field>
+        <field name="key_benefits">Clear, executable digital roadmap
+Independent, certified expertise
+Support from assessment to implementation</field>
+        <field name="features">Digital strategy and roadmap
+Enterprise architecture
+Cybersecurity and compliance
+Data-centre consulting and certification (with EPI Singapore)</field>
+        <field name="differentiators">ISO and CSA-CCM certified company, founded in 2008, HQ in Muscat with international branches
+Track record with government and private sector clients</field>
+        <field name="ideal_customer">Government entities, banks, oil &amp; gas and large enterprises.</field>
+        <field name="industry_ids" eval="[(6, 0, [ref('industry_government'), ref('industry_finance'), ref('industry_oil_gas')])]"/>
+    </record>
+</odoo>

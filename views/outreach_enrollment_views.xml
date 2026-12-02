@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_enrollment_view_list" model="ir.ui.view">
+        <field name="name">outreach.enrollment.list</field>
+        <field name="model">outreach.enrollment</field>
+        <field name="arch" type="xml">
+            <list string="Prospects" decoration-danger="state in ('error', 'bounced')" decoration-success="state == 'handover'"
+                  decoration-info="state in ('replied', 'conversing')" decoration-muted="state in ('stopped', 'unsubscribed', 'not_interested', 'completed')">
+                <header>
+                    <button name="action_run_now" type="object" string="Run Next Action Now"/>
+                    <button name="action_pause" type="object" string="Stop"/>
+                    <button name="action_resume" type="object" string="Resume"/>
+                    <button name="action_handover" type="object" string="Hand Over"/>
+                </header>
+                <field name="contact_name"/>
+                <field name="company_name" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="wa_number" optional="hide"/>
+                <field name="wa_status" optional="hide" widget="badge" decoration-success="wa_status == 'valid'"
+                       decoration-danger="wa_status == 'invalid'"/>
+                <field name="function" optional="hide"/>
+                <field name="industry_id" optional="show"/>
+                <field name="campaign_id" optional="show"/>
+                <field name="step_id" optional="show"/>
+                <field name="steps_done" string="Sent" optional="show"/>
+                <field name="next_action_date" optional="show"/>
+                <field name="last_intent" widget="badge" optional="show"
+                       decoration-success="last_intent in ('interested', 'meeting_request', 'pricing_request', 'referral')"
+                       decoration-danger="last_intent in ('not_interested', 'unsubscribe')"/>
+                <field name="score" widget="progressbar" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'handover'"
+                       decoration-info="state in ('active', 'replied', 'conversing')"
+                       decoration-warning="state == 'pending_approval'" decoration-danger="state in ('error', 'bounced')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_view_kanban" model="ir.ui.view">
+        <field name="name">outreach.enrollment.kanban</field>
+        <field name="model">outreach.enrollment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false" group_delete="false" records_draggable="false"
+                    class="o_kanban_small_column">
+                <field name="color"/>
+                <field name="last_intent"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="contact_name" class="fw-bold"/>
+                            <field name="score" class="badge rounded-pill text-bg-light"/>
+                        </div>
+                        <field name="company_name" class="text-muted small"/>
+                        <field name="campaign_id" class="small"/>
+                        <div class="small mt-1" invisible="not last_intent">
+                            <i class="fa fa-comment-o me-1" title="Last intent"/><field name="last_intent"/>
+                        </div>
+                        <div class="small text-muted mt-1" invisible="not next_action_date">
+                            <i class="fa fa-clock-o me-1" title="Next action"/><field name="next_action_date" widget="remaining_days"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_view_form" model="ir.ui.view">
+        <field name="name">outreach.enrollment.form</field>
+        <field name="model">outreach.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="Prospect Journey">
+                <header>
+                    <button name="action_run_now" type="object" string="Run Next Action Now" class="btn-primary"
+                            invisible="state not in ('active', 'conversing', 'queued', 'replied')"/>
+                    <button name="action_preview_next" type="object" string="Preview AI Email"
+                            invisible="state not in ('queued', 'active')"/>
+                    <button name="action_take_over" type="object" string="Take Over (pause AI)"
+                            invisible="human_active or state in ('unsubscribed', 'bounced')"/>
+                    <button name="action_let_ai_continue" type="object" string="Let AI Continue"
+                            invisible="not human_active"/>
+                    <button name="action_handover" type="object" string="Hand Over to Sales"
+                            invisible="state in ('handover', 'unsubscribed', 'bounced')"/>
+                    <button name="action_resume" type="object" string="Resume"
+                            invisible="state not in ('stopped', 'error', 'completed', 'handover')"/>
+                    <button name="action_pause" type="object" string="Stop"
+                            invisible="state not in ('queued', 'active', 'pending_approval', 'replied', 'conversing')"/>
+                    <button name="action_unsubscribe" type="object" string="Do Not Contact"
+                            invisible="state == 'unsubscribed'"
+                            confirm="Add this email to the suppression list and stop all outreach?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,replied,conversing,handover,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_lead" type="object" class="oe_stat_button" icon="fa-star">
+                            <div class="o_stat_info"><span class="o_stat_text">Lead</span></div>
+                        </button>
+                        <button name="action_view_messages" type="object" class="oe_stat_button" icon="fa-envelope">
+                            <field name="message_count" widget="statinfo" string="Messages"/>
+                        </button>
+                        <button name="action_open_lead" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <field name="score" widget="statinfo" string="Score"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="contact_name" readonly="1"/></h1>
+                        <h4 class="text-muted"><field name="company_name" readonly="1"/></h4>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <strong>Last error: </strong><field name="error_message"/>
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="state != 'handover'">
+                        <strong>Handed over: </strong><field name="handover_reason"/>
+                    </div>
+                    <group>
+                        <group string="Prospect">
+                            <field name="lead_id"/>
+                            <field name="email" widget="email"/>
+                            <field name="wa_number" placeholder="96891234567"/>
+                            <field name="wa_status"/>
+                            <field name="function"/>
+                            <field name="industry_id"/>
+                            <field name="country_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group string="Journey">
+                            <field name="campaign_id"/>
+                            <field name="step_id" domain="[('campaign_id', '=', campaign_id)]"/>
+                            <field name="steps_done"/>
+                            <field name="next_action_date"/>
+                            <field name="last_sent_date"/>
+                            <field name="last_reply_date"/>
+                        </group>
+                        <group string="AI Understanding">
+                            <field name="last_intent"/>
+                            <field name="last_sentiment"/>
+                            <field name="last_summary"/>
+                            <field name="is_positive"/>
+                        </group>
+                        <group string="Counters">
+                            <field name="reply_count"/>
+                            <field name="ai_reply_count"/>
+                            <field name="conv_followups"/>
+                            <field name="persuasion_count"/>
+                            <field name="reply_pending"/>
+                            <field name="human_active"/>
+                            <field name="handover_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Conversation" name="conversation">
+                            <field name="message_ids_outreach" readonly="1">
+                                <list decoration-success="direction == 'in'" decoration-info="state == 'pending'"
+                                      decoration-warning="state == 'draft'" default_order="create_date asc">
+                                    <field name="create_date" string="Date"/>
+                                    <field name="direction" widget="badge"/>
+                                    <field name="channel" widget="badge" decoration-success="channel == 'whatsapp'"/>
+                                    <field name="kind"/>
+                                    <field name="subject"/>
+                                    <field name="intent"/>
+                                    <field name="state" widget="badge"/>
+                                    <button name="action_send_now" type="object" string="Send" icon="fa-paper-plane"
+                                            invisible="direction != 'out' or state not in ('pending', 'draft', 'failed')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_view_search" model="ir.ui.view">
+        <field name="name">outreach.enrollment.search</field>
+        <field name="model">outreach.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contact_name"/>
+                <field name="company_name"/>
+                <field name="email"/>
+                <field name="campaign_id"/>
+                <field name="industry_id"/>
+                <filter name="in_progress" string="In Progress"
+                        domain="[('state', 'in', ('queued', 'active', 'pending_approval', 'replied', 'conversing'))]"/>
+                <filter name="handover" string="Handed Over" domain="[('state', '=', 'handover')]"/>
+                <filter name="replied" string="Replied" domain="[('reply_count', '&gt;', 0)]"/>
+                <filter name="positive" string="Positive" domain="[('is_positive', '=', True)]"/>
+                <filter name="errors" string="Errors" domain="[('state', '=', 'error')]"/>
+                <filter name="due" string="Due Now" domain="[('next_action_date', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <separator/>
+                <filter name="my" string="My Leads" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_campaign" string="Campaign" context="{'group_by': 'campaign_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_industry" string="Industry" context="{'group_by': 'industry_id'}"/>
+                    <filter name="group_intent" string="Last Intent" context="{'group_by': 'last_intent'}"/>
+                    <filter name="group_step" string="Next Step" context="{'group_by': 'step_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_view_pivot" model="ir.ui.view">
+        <field name="name">outreach.enrollment.pivot</field>
+        <field name="model">outreach.enrollment</field>
+        <field name="arch" type="xml">
+            <pivot string="Prospects Analysis">
+                <field name="campaign_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_action" model="ir.actions.act_window">
+        <field name="name">Prospects</field>
+        <field name="res_model">outreach.enrollment</field>
+        <field name="view_mode">list,kanban,form,pivot</field>
+        <field name="context">{'search_default_in_progress': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No prospects in sequence yet</p>
+            <p>Select leads in CRM and use "Action &gt; Enroll in AI Outreach", or enroll from a campaign.</p>
+        </field>
+    </record>
+
+    <record id="outreach_enrollment_action_handover" model="ir.actions.act_window">
+        <field name="name">Hot Leads (Handed Over)</field>
+        <field name="res_model">outreach.enrollment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'handover')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hot leads yet</p>
+            <p>When a prospect is interested, asks for a meeting or pricing, the AI hands the conversation over here.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- ================= FIRST TOUCH ================= -->
+    <record id="tpl_pas" model="outreach.template">
+        <field name="name">PAS - Problem / Agitate / Solution</field>
+        <field name="sequence">1</field>
+        <field name="framework">pas</field>
+        <field name="step_type">initial</field>
+        <field name="tone">consultative</field>
+        <field name="cta_style">soft_question</field>
+        <field name="word_min">60</field>
+        <field name="word_max">120</field>
+        <field name="description">Best default first touch. Works when you know a likely pain point for the industry.</field>
+        <field name="structure">1. Greeting with first name only ("Hi Ahmed,").
+2. PROBLEM - one sentence naming a specific, likely problem for their industry/company (use research hooks if any).
+3. AGITATE - one sentence on the business consequence (time, money, risk, visibility).
+4. SOLUTION - one or two sentences on how the most relevant Baramej solution solves exactly that; mention one credential only if natural (Odoo partner, OTA accredited, ISO).
+5. CTA - one low-friction question, e.g. "Would it be worth a 20-minute look?"</field>
+        <field name="example_subject">rent collections at {company}</field>
+        <field name="example_body">Hi Salim,
+
+Many property owners in Muscat still track leases and post-dated cheques in spreadsheets.
+
+The result is usually missed renewals, cheques nobody follows up, and no clear view of arrears per building.
+
+We built a property management system on Odoo that keeps leases, rent invoices, PDCs and maintenance in one place, with live occupancy and arrears dashboards.
+
+Would it be worth a 20-minute look to see if it fits your portfolio?</field>
+    </record>
+
+    <record id="tpl_value_first" model="outreach.template">
+        <field name="name">Value-First Insight</field>
+        <field name="sequence">2</field>
+        <field name="framework">value_first</field>
+        <field name="step_type">initial</field>
+        <field name="tone">consultative</field>
+        <field name="cta_style">resource</field>
+        <field name="word_min">60</field>
+        <field name="word_max">110</field>
+        <field name="description">Lead with a useful insight or observation instead of a pitch. Great for senior executives.</field>
+        <field name="structure">1. Greeting.
+2. Personal observation about their company or sector (from research hooks), factual only.
+3. One practical insight / practice that companies like theirs use to improve that area.
+4. Light bridge: Baramej helps organisations implement that with [solution].
+5. Offer: a short walkthrough or a relevant resource - ask if they would like it.</field>
+        <field name="example_subject">a thought on asset tracking</field>
+    </record>
+
+    <record id="tpl_question" model="outreach.template">
+        <field name="name">Question-Led Short Opener</field>
+        <field name="sequence">3</field>
+        <field name="framework">question</field>
+        <field name="step_type">initial</field>
+        <field name="tone">direct</field>
+        <field name="cta_style">soft_question</field>
+        <field name="word_min">35</field>
+        <field name="word_max">70</field>
+        <field name="description">Very short email built around one relevant question. High reply rates on mobile.</field>
+        <field name="structure">1. Greeting.
+2. One relevant question about how they currently handle a specific process.
+3. One sentence: what Baramej does that improves it.
+4. Close with "Open to a quick chat?" style question. No more than 4 short lines.</field>
+        <field name="example_subject">quick question, {first_name}</field>
+    </record>
+
+    <record id="tpl_aida" model="outreach.template">
+        <field name="name">AIDA - Attention / Interest / Desire / Action</field>
+        <field name="sequence">4</field>
+        <field name="framework">aida</field>
+        <field name="step_type">initial</field>
+        <field name="tone">professional</field>
+        <field name="cta_style">demo</field>
+        <field name="word_min">70</field>
+        <field name="word_max">130</field>
+        <field name="description">Classic structure for product-led campaigns (e.g. a specific Odoo module).</field>
+        <field name="structure">1. ATTENTION - an opening line specific to them (role, company, sector trend).
+2. INTEREST - what changes when this process is automated.
+3. DESIRE - 2 concrete outcomes (as a sentence, not bullets).
+4. ACTION - offer a tailored 20-minute demo and ask for interest.</field>
+    </record>
+
+    <record id="tpl_trigger" model="outreach.template">
+        <field name="name">Trigger / Compliance (Tax &amp; E-Invoicing)</field>
+        <field name="sequence">5</field>
+        <field name="framework">trigger</field>
+        <field name="step_type">initial</field>
+        <field name="tone">professional</field>
+        <field name="cta_style">meeting</field>
+        <field name="word_min">55</field>
+        <field name="word_max">110</field>
+        <field name="description">Use a relevant event (tax / e-invoicing readiness, expansion, new branch) as the reason to reach out.</field>
+        <field name="structure">1. Greeting.
+2. The trigger: e.g. businesses in Oman preparing their invoicing for tax / e-invoicing requirements (no invented dates or legal claims).
+3. Why it matters for a company like theirs.
+4. Baramej as an Oman Tax Authority accredited service provider and Odoo partner can review readiness.
+5. CTA: offer a short readiness call.</field>
+    </record>
+
+    <!-- ================= FOLLOW-UPS ================= -->
+    <record id="tpl_bump" model="outreach.template">
+        <field name="name">Bump - Gentle Nudge</field>
+        <field name="sequence">10</field>
+        <field name="framework">bump</field>
+        <field name="step_type">follow_up</field>
+        <field name="tone">friendly</field>
+        <field name="cta_style">soft_question</field>
+        <field name="word_min">20</field>
+        <field name="word_max">50</field>
+        <field name="description">Short reply on the same thread 2-4 days after the first email.</field>
+        <field name="structure">1. Greeting.
+2. One line referencing the previous email without guilt-tripping (never "just checking in" or "did you see my email").
+3. One new, tiny reason to reply (a benefit or question).
+4. Simple yes/no question.</field>
+    </record>
+
+    <record id="tpl_social_proof" model="outreach.template">
+        <field name="name">Social Proof / Credentials</field>
+        <field name="sequence">11</field>
+        <field name="framework">social_proof</field>
+        <field name="step_type">follow_up</field>
+        <field name="tone">consultative</field>
+        <field name="cta_style">meeting</field>
+        <field name="word_min">50</field>
+        <field name="word_max">100</field>
+        <field name="description">Build trust with credentials and approved references only (never invented client names).</field>
+        <field name="structure">1. Greeting.
+2. Share a credibility element from the knowledge base (e.g. founded 2008, ISO / CSA-CCM certified, Odoo partner, OTA accredited, government and private clients) relevant to their concern.
+3. If an approved proof point exists for the solution, summarise it; otherwise describe the typical outcome in general terms.
+4. CTA: propose a short call.</field>
+    </record>
+
+    <record id="tpl_value_add" model="outreach.template">
+        <field name="name">Value-Add Resource</field>
+        <field name="sequence">12</field>
+        <field name="framework">value_add</field>
+        <field name="step_type">follow_up</field>
+        <field name="tone">friendly</field>
+        <field name="cta_style">resource</field>
+        <field name="word_min">40</field>
+        <field name="word_max">90</field>
+        <field name="description">Give something useful: a tip, checklist idea or brochure link (only links present in the prompt).</field>
+        <field name="structure">1. Greeting.
+2. "Thought this might be useful" style opener with one practical tip for their industry.
+3. Offer the brochure / profile link if provided, or offer to send a short overview.
+4. Soft question.</field>
+    </record>
+
+    <record id="tpl_pivot" model="outreach.template">
+        <field name="name">New Angle / Solution Pivot</field>
+        <field name="sequence">13</field>
+        <field name="framework">pivot</field>
+        <field name="step_type">follow_up</field>
+        <field name="tone">consultative</field>
+        <field name="cta_style">soft_question</field>
+        <field name="word_min">45</field>
+        <field name="word_max">95</field>
+        <field name="description">Try a different pain point or a different Baramej solution than previous emails.</field>
+        <field name="structure">1. Greeting.
+2. Acknowledge the earlier topic may not have been a priority.
+3. Introduce a DIFFERENT relevant problem / solution than the previous emails.
+4. Soft question.</field>
+    </record>
+
+    <record id="tpl_referral" model="outreach.template">
+        <field name="name">Referral Ask - Right Person</field>
+        <field name="sequence">14</field>
+        <field name="framework">referral</field>
+        <field name="step_type">follow_up</field>
+        <field name="tone">friendly</field>
+        <field name="cta_style">referral</field>
+        <field name="word_min">25</field>
+        <field name="word_max">60</field>
+        <field name="description">Ask who the right person is when there is no response.</field>
+        <field name="structure">1. Greeting.
+2. Say you may not have reached the right person.
+3. Ask who looks after ERP / IT / operations (based on the solution).
+4. Thank them.</field>
+    </record>
+
+    <!-- ================= BREAK-UP ================= -->
+    <record id="tpl_breakup" model="outreach.template">
+        <field name="name">Break-up - Close the Loop</field>
+        <field name="sequence">20</field>
+        <field name="framework">breakup</field>
+        <field name="step_type">breakup</field>
+        <field name="tone">friendly</field>
+        <field name="cta_style">soft_question</field>
+        <field name="word_min">30</field>
+        <field name="word_max">70</field>
+        <field name="description">Final, respectful email. Often triggers replies.</field>
+        <field name="structure">1. Greeting.
+2. Say this is the last note on the topic; assume timing is not right.
+3. Leave the door open (they can reply anytime).
+4. Optional single-letter style question ("Should I close your file, or reach out next quarter?").</field>
+        <field name="example_subject">should I close your file?</field>
+    </record>
+
+    <!-- ================= STATIC (NO AI) ================= -->
+    <record id="tpl_static_intro" model="outreach.template">
+        <field name="name">Static Intro (no AI)</field>
+        <field name="sequence">30</field>
+        <field name="framework">custom</field>
+        <field name="step_type">initial</field>
+        <field name="use_ai" eval="False"/>
+        <field name="static_subject">{{product}} for {{company}}</field>
+        <field name="static_body">Hi {{first_name}},
+
+I'm {{sender_name}} from Baramej, an Odoo partner and IT solutions company in Muscat.
+
+We help organisations in {{industry}} with {{product}}. Would you be open to a short call to see if it could help {{company}}?
+
+Best regards</field>
+    </record>
+</odoo>

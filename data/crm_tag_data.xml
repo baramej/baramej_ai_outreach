@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="crm_tag_ai_hot_lead" model="crm.tag">
+        <field name="name">AI Hot Lead</field>
+        <field name="color">9</field>
+    </record>
+    <record id="crm_tag_ai_outreach" model="crm.tag">
+        <field name="name">AI Outreach</field>
+        <field name="color">4</field>
+    </record>
+</odoo>

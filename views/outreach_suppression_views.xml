@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_suppression_view_list" model="ir.ui.view">
+        <field name="name">outreach.suppression.list</field>
+        <field name="model">outreach.suppression</field>
+        <field name="arch" type="xml">
+            <list string="Suppression List" editable="top">
+                <field name="email" placeholder="email@company.com, @company.com or +96891234567"/>
+                <field name="is_domain"/>
+                <field name="reason"/>
+                <field name="note"/>
+                <field name="campaign_id" readonly="1" optional="show"/>
+                <field name="create_date" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_suppression_view_search" model="ir.ui.view">
+        <field name="name">outreach.suppression.search</field>
+        <field name="model">outreach.suppression</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="email"/>
+                <filter name="domains" string="Domains" domain="[('is_domain', '=', True)]"/>
+                <group>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="outreach_suppression_action" model="ir.actions.act_window">
+        <field name="name">Do Not Contact</field>
+        <field name="res_model">outreach.suppression</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Suppression list is empty</p>
+            <p>Unsubscribes, bounces and "not interested" contacts are added automatically. Add competitors or customers manually.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_whatsapp_gateway_view_list" model="ir.ui.view">
+        <field name="name">outreach.whatsapp.gateway.list</field>
+        <field name="model">outreach.whatsapp.gateway</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Gateways">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="provider" widget="badge"/>
+                <field name="me_id" string="Number"/>
+                <field name="base_url"/>
+                <field name="session"/>
+                <field name="sent_today"/>
+                <field name="daily_limit"/>
+                <field name="status" widget="badge" decoration-success="status == 'WORKING'"
+                       decoration-warning="status in ('SCAN_QR_CODE', 'STARTING')"
+                       decoration-danger="status in ('FAILED', 'STOPPED')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_whatsapp_gateway_view_form" model="ir.ui.view">
+        <field name="name">outreach.whatsapp.gateway.form</field>
+        <field name="model">outreach.whatsapp.gateway</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Gateway">
+                <header>
+                    <button name="action_start" type="object" string="Connect / Start Session" class="btn-primary"
+                            invisible="status == 'WORKING'"/>
+                    <button name="action_get_qr" type="object" string="Show QR Code"
+                            invisible="status not in ('SCAN_QR_CODE', 'STARTING')"/>
+                    <button name="action_refresh_status" type="object" string="Refresh Status"/>
+                    <button name="action_send_test" type="object" string="Send Test to Me"
+                            invisible="status != 'WORKING'"/>
+                    <button name="action_start" type="object" string="Re-apply Webhook"
+                            invisible="status != 'WORKING'"
+                            help="Push the Odoo webhook URL and secret to the WAHA session / Evolution instance again."/>
+                    <button name="action_stop" type="object" string="Stop" invisible="status != 'WORKING' or provider == 'evolution'"/>
+                    <button name="action_stop" type="object" string="Restart Instance" invisible="status != 'WORKING' or provider != 'evolution'"/>
+                    <button name="action_logout" type="object" string="Log Out Number"
+                            invisible="status != 'WORKING'"
+                            confirm="Unlink this WhatsApp number from the gateway? You will need to scan a new QR code."/>
+                    <field name="status" widget="statusbar" statusbar_visible="STOPPED,SCAN_QR_CODE,WORKING"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                        <div class="text-success fw-bold" invisible="status != 'WORKING'">
+                            <i class="fa fa-whatsapp me-1" title="Connected"/>Connected as
+                            <field name="me_name" class="oe_inline"/> (<field name="me_id" class="oe_inline"/>)
+                        </div>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <field name="last_error"/>
+                    </div>
+                    <div class="row" invisible="not qr_image or status == 'WORKING'">
+                        <div class="col-md-5 text-center">
+                            <field name="qr_image" widget="image" readonly="1" nolabel="1" options="{'size': [280, 280]}"/>
+                        </div>
+                        <div class="col-md-7">
+                            <h3>Scan to connect</h3>
+                            <ol>
+                                <li>Open WhatsApp on the phone of the outreach number.</li>
+                                <li>Go to <b>Settings &gt; Linked Devices &gt; Link a device</b>.</li>
+                                <li>Scan this code. It expires quickly: click <b>Show QR Code</b> again if needed.</li>
+                                <li>Click <b>Refresh Status</b> - it should show <b>Connected</b>.</li>
+                            </ol>
+                            <div class="text-muted small">QR generated: <field name="qr_date" class="oe_inline"/></div>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Engine">
+                            <field name="provider" widget="radio"/>
+                            <div colspan="2" class="text-muted small" invisible="provider != 'waha'">
+                                WAHA Core: free, text only (files and media need WAHA Plus). Docker: <code>deploy/waha</code>.
+                            </div>
+                            <div colspan="2" class="text-muted small" invisible="provider != 'evolution'">
+                                Evolution API v2: free, sends company profile PDFs/images and receives voice notes &amp; files.
+                                Docker (with Postgres + Redis): <code>deploy/evolution</code>.
+                            </div>
+                        </group>
+                        <group string="Server">
+                            <field name="base_url" placeholder="https://wa.baramej.com"/>
+                            <field name="api_key" password="True"/>
+                            <field name="session"/>
+                            <field name="tier"/>
+                            <field name="engine"/>
+                            <field name="status_date"/>
+                        </group>
+                        <group string="Webhook (WhatsApp server -&gt; Odoo)">
+                            <field name="odoo_public_url" placeholder="Defaults to web.base.url"/>
+                            <field name="webhook_url" widget="CopyClipboardChar"/>
+                            <field name="webhook_secret" password="True"/>
+                            <div colspan="2" class="text-muted small" invisible="provider != 'waha'">
+                                "Connect / Start Session" configures this webhook on WAHA automatically
+                                (events: message, message.ack, session.status - signed with HMAC-SHA512).
+                            </div>
+                            <div colspan="2" class="text-muted small" invisible="provider != 'evolution'">
+                                "Connect / Start Session" creates the Evolution instance and sets this webhook
+                                (MESSAGES_UPSERT, MESSAGES_UPDATE, CONNECTION_UPDATE, QRCODE_UPDATED, media as base64).
+                            </div>
+                        </group>
+                        <group string="Safety &amp; Pacing">
+                            <field name="daily_limit"/>
+                            <field name="sent_today"/>
+                            <label for="min_delay" string="Gap Between Messages"/>
+                            <div class="o_row">
+                                <field name="min_delay" class="oe_inline"/> to
+                                <field name="max_delay" class="oe_inline"/> seconds
+                            </div>
+                            <field name="simulate_typing"/>
+                            <field name="next_send_after"/>
+                        </group>
+                        <group string="Capabilities">
+                            <field name="can_send_files" invisible="provider == 'evolution'"/>
+                            <div colspan="2" class="text-success small" invisible="provider != 'evolution'">
+                                <i class="fa fa-paperclip me-1" title="Files"/>Files, images and voice notes supported.
+                            </div>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning mt-3" role="alert">
+                        <b>Use a dedicated number.</b> WhatsApp Web automation is not an official Meta API: keep volumes low,
+                        prefer contacts who already know Baramej, and always respect "STOP".
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_whatsapp_gateway_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp Gateways</field>
+        <field name="res_model">outreach.whatsapp.gateway</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect a WhatsApp number</p>
+            <p>Run WAHA or Evolution API with Docker, choose the engine, enter its URL and API key here, then click "Connect" and scan the QR code.</p>
+        </field>
+    </record>
+</odoo>

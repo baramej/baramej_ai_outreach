@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="outreach_knowledge_view_list" model="ir.ui.view">
+        <field name="name">outreach.knowledge.list</field>
+        <field name="model">outreach.knowledge</field>
+        <field name="arch" type="xml">
+            <list string="Knowledge Base">
+                <field name="sequence" widget="handle"/>
+                <field name="priority" widget="priority" nolabel="1"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="product_id" optional="show"/>
+                <field name="char_count" string="Characters" optional="show"/>
+                <field name="usage_note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="outreach_knowledge_view_form" model="ir.ui.view">
+        <field name="name">outreach.knowledge.form</field>
+        <field name="model">outreach.knowledge</field>
+        <field name="arch" type="xml">
+            <form string="Knowledge Article">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <field name="priority" widget="priority" class="me-2"/>
+                        <h1 class="d-inline"><field name="name" placeholder="e.g. Pricing policy"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="usage_note"/>
+                            <field name="char_count"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="content" placeholder="Write facts the AI may use when writing emails and answering prospects..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="outreach_knowledge_view_search" model="ir.ui.view">
+        <field name="name">outreach.knowledge.search</field>
+        <field name="model">outreach.knowledge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="content_text" string="Content"/>
+                <filter name="important" string="Important" domain="[('priority', '=', '1')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="outreach_knowledge_action" model="ir.actions.act_window">
+        <field name="name">Knowledge Base</field>
+        <field name="res_model">outreach.knowledge</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_category': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Teach the AI about your company</p>
+            <p>Every reply the AI writes is grounded only in these articles and your solutions.</p>
+        </field>
+    </record>
+</odoo>

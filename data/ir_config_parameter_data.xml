@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_base_url" model="ir.config_parameter">
+        <field name="key">baramej_outreach.xai_base_url</field>
+        <field name="value">https://api.x.ai/v1</field>
+    </record>
+    <record id="param_model" model="ir.config_parameter">
+        <field name="key">baramej_outreach.xai_model</field>
+        <field name="value">grok-4.20-0309-non-reasoning</field>
+    </record>
+    <record id="param_approval" model="ir.config_parameter">
+        <field name="key">baramej_outreach.approval_mode</field>
+        <field name="value">auto</field>
+    </record>
+    <record id="param_reply_mode" model="ir.config_parameter">
+        <field name="key">baramej_outreach.reply_mode</field>
+        <field name="value">auto</field>
+    </record>
+    <record id="param_handover_interested" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_interested</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_handover_meeting" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_meeting</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_handover_pricing" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_pricing</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_handover_referral" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_referral</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_handover_negative" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_negative</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_polite_close" model="ir.config_parameter">
+        <field name="key">baramej_outreach.polite_close</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_suppress_ni" model="ir.config_parameter">
+        <field name="key">baramej_outreach.suppress_not_interested</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_mirror" model="ir.config_parameter">
+        <field name="key">baramej_outreach.mirror_language</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_digest" model="ir.config_parameter">
+        <field name="key">baramej_outreach.digest_enabled</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_wa_cc" model="ir.config_parameter">
+        <field name="key">baramej_outreach.wa_default_country_code</field>
+        <field name="value">968</field>
+    </record>
+    <record id="param_wa_create_leads" model="ir.config_parameter">
+        <field name="key">baramej_outreach.wa_create_leads</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_wa_notify_handover" model="ir.config_parameter">
+        <field name="key">baramej_outreach.wa_notify_handover</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_debounce" model="ir.config_parameter">
+        <field name="key">baramej_outreach.reply_debounce_seconds</field>
+        <field name="value">3</field>
+    </record>
+    <record id="param_handover_ack" model="ir.config_parameter">
+        <field name="key">baramej_outreach.handover_ack</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_ai_after_handover" model="ir.config_parameter">
+        <field name="key">baramej_outreach.ai_after_handover</field>
+        <field name="value">True</field>
+    </record>
+</odoo>
